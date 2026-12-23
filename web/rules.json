@@ -1,0 +1,37 @@
+[
+ {
+  "path": "subs",
+  "read": "view",
+  "write": "owner"
+ },
+ {
+  "path": "shop",
+  "read": "view",
+  "write": "owner"
+ },
+ {
+  "path": "desk",
+  "read": "owner",
+  "write": "owner"
+ },
+ {
+  "path": "asks",
+  "read": "owner",
+  "write": "owner"
+ },
+ {
+  "path": "asks/{self}",
+  "read": "view",
+  "write": "interact"
+ },
+ {
+  "path": "talk",
+  "read": "view",
+  "write": "owner"
+ },
+ {
+  "path": "talk/{self}",
+  "read": "view",
+  "write": "interact"
+ }
+]

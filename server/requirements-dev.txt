@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest
+pytest-cov
+ruff
+bandit
+scikit-learn==1.9.1      # training the roast model (scripts/)
+jax[cpu]==0.12.1         # training the image network (scripts/cnn_roast.py)
+optax

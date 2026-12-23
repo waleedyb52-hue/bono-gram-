@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بنوجرام</title>
+<meta name="claude:search" content="أداة لضبط طحنة القهوة للـV60 والإسبريسو بمشهد ثلاثي الأبعاد. تُصوَّر حبات البن على ورقة بيضاء، فتقرأ الصفحة درجة التحميص وتنطحن الحبات داخل شفرة فولاذية وتكوّن رقم الطحنة. تُقاس الرشة بالصورة وتُسجَّل شوتات الإسبريسو. لكل زائر محاولة مجانية كل شهر، واشتراك بـ100 ريال في الشهر يفتحها بلا حد، ولصاحب الصفحة قائمة المشتركين. وفيها مجتمع ينشر فيه الناس وصفاتهم وآراءهم لكل محصول، ويتحوّل رقم الطحنة إلى مطحنة القارئ. واجهة عربية سوداء ووضع عرض لشاشة كبيرة. (coffee bean roast reader, grind size, espresso dial-in, 3D burr, subscription, community recipes, grinder converter).">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060606">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060606;--ink:#f4f4f2;--mut:#a6a6a3;--line:#ffffff26;--hair:#ffffff57;--soft:#ffffff12;--red:#e8283f;--f:"Readex Pro","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--pad:clamp(20px,5vw,104px);--sp:min(47vw,80vh);--top:92px}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg);scrollbar-color:#4a4a4a transparent;-webkit-text-size-adjust:100%}
+body{margin:0;position:relative;color:var(--ink);font:300 17px/1.75 var(--f);overflow-x:clip}
+h1{font:200 clamp(38px,4.2vw,112px)/1.34 var(--f);margin:0;text-wrap:balance}h2{font:400 21px/1.5 var(--f);margin:0 0 4px}p{margin:0;max-width:56ch}b{font-weight:400}.mut{color:var(--mut)}.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}:focus-visible{outline:2px solid #fff;outline-offset:4px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;background:#060606}
+#veil{position:fixed;inset:0;pointer-events:none;background:linear-gradient(to left,#060606e0 0,#060606a6 28%,#06060638 46%,#06060600 58%)}
+.bar{position:fixed;z-index:6;top:0;inset-inline:0;display:flex;align-items:center;gap:clamp(22px,2.6vw,44px);padding:calc(clamp(14px,2.6vh,30px) + env(safe-area-inset-top)) var(--pad) 22px;pointer-events:none}.bar a,.bar button{pointer-events:auto}.bar::before{content:"";position:absolute;inset:0;z-index:-1;bottom:-14px;background:linear-gradient(#060606fa 0,#060606f5 68%,#06060600);opacity:0;transition:opacity .3s}.scr .bar::before{opacity:1}
+.logo{font:400 26px/1.6 var(--f);color:var(--ink);text-decoration:none;margin-inline-end:clamp(6px,1.4vw,26px)}
+nav{display:flex;gap:clamp(18px,2.4vw,40px)}
+nav a,.tools a,.tools button{display:inline-flex;align-items:center;gap:9px;min-height:46px;color:var(--mut);text-decoration:none;font:300 16px/1.3 var(--f);background:none;border:0;padding:0;cursor:pointer;transition:color .2s}nav a:hover,.tools a:hover,.tools button:hover,nav a[aria-current]{color:var(--ink)}nav a span{padding-bottom:5px;border-bottom:1px solid #0000;transition:border-color .2s}nav a[aria-current] span{border-color:var(--ink)}
+.tools{display:flex;align-items:center;gap:clamp(16px,1.8vw,30px);margin-inline-start:auto}.tools button{min-width:44px;justify-content:center}#subl{display:none;color:var(--ink);border:1px solid var(--hair);border-radius:99px;min-height:42px;padding:0 20px}#subl:hover{border-color:#fff}#ownl{display:none}#ownb{min-width:23px;padding:0 7px;border-radius:99px;background:var(--ink);color:#0a0a0a;font:400 .84em/1.65 var(--f);text-align:center}.free #subl,.boss #ownl{display:inline-flex}#subl[aria-current]{border-color:#fff}.tools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#spot{position:fixed;z-index:2;width:var(--sp);aspect-ratio:1;left:calc(30vw - var(--sp)/2);top:calc(52.5vh - var(--sp)/2);touch-action:pan-y;cursor:grab}#spot:active{cursor:grabbing}#spot>*{position:absolute;inset:0}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:0;background:none;color:var(--ink);padding:0;cursor:pointer;font-family:var(--f);border-radius:50%}
+.mid .big{font:200 calc(var(--sp)*.155)/1.1 var(--f);direction:ltr;font-variant-numeric:tabular-nums}.mid small{margin-top:calc(var(--sp)*.012);font:300 clamp(13px,1.15vw,18px)/1.5 var(--f);color:var(--mut);max-width:44%}
+/* stills of the same scene when the device cannot draw 3D, or asks for less motion */
+.flat2,#pv{display:none!important}.flat .flat2:not([hidden]){display:block!important}.flat{--bg:#000}.flat body{background:#000}.flat #gl,.flat #veil{display:none}
+#spot>#openpic{inset:auto 0 0;width:100%;height:auto}#facepic{position:absolute;inset:0;width:100%;height:100%}.flat2 svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr;overflow:visible}.flat2 #ring{transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-origin:170px 170px}.flat2 output{position:absolute;inset:0;display:grid;place-items:center;font:600 calc(var(--sp)*.29)/1 var(--f);direction:ltr;color:#2b1c14}.flat2 output.lg{font-size:calc(var(--sp)*.21)}.bare svg,.bare output{display:none}
+.flat #pv:not([hidden]){display:block!important;inset:20.35%;width:59.3%;height:59.3%;border-radius:50%;mix-blend-mode:multiply}
+/* stacked layout: the scene belongs to the first screen and scrolls away with it */
+@media (max-width:899px) and (max-aspect-ratio:5/4){:root{--sp:min(82vw,41svh);--top:calc(62px + env(safe-area-inset-top))}#gl,#veil{position:absolute;inset:0 0 auto;height:100svh}#spot{position:absolute;left:calc(50% - var(--sp)/2);top:var(--top)}#veil{background:linear-gradient(to bottom,#06060600 56%,#060606 92%)}
+.bar{padding:calc(10px + env(safe-area-inset-top)) 22px 14px;gap:20px}.logo{font-size:25px;flex:none}.tools{gap:16px}nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#060606fa;border-top:1px solid #ffffff1a;padding:4px 10px calc(4px + env(safe-area-inset-bottom));pointer-events:auto}nav a{justify-content:center;min-height:56px;font-size:15px}#full{display:none}#subl{min-height:40px;padding:0 15px}#hg{display:block;line-height:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tools{min-width:0}.tools>:not(#hg){flex:none}.mid .big{font-size:calc(var(--sp)*.17)}}
+@media (max-width:899px) and (max-aspect-ratio:5/4) and (max-height:720px){:root{--sp:min(82vw,37.5svh)}}
+@media (max-width:899px) and (max-aspect-ratio:5/4) and (max-height:600px){:root{--sp:min(76vw,33svh)}}
+@media (min-width:900px) and (max-height:700px){:root{--top:78px}}
+@media (max-width:1180px){#full span{display:none}}
+@media (min-width:1600px){nav a,.tools a,.tools button{font-size:18px}.tools svg{width:23px;height:23px}}
+@media (min-width:2200px){.logo{font-size:36px}nav a,.tools a,.tools button{font-size:23px;min-height:58px}.tools svg{width:29px;height:29px}}
+</style>
+<canvas id="gl" aria-hidden="true"></canvas><div id="veil" aria-hidden="true"></div>
+<header class="bar"><a class="logo" href="#v60" id="home">بنوجرام</a>
+  <nav aria-label="الأقسام"><a href="#v60" id="t-v60"><span>V60</span></a><a href="#espresso" id="t-espresso"><span>إسبريسو</span></a><a href="#talk" id="t-talk"><span>المجتمع</span></a><a href="#grinder" id="t-grinder"><span>مطحنتي</span></a></nav>
+  <div class="tools"><a href="#plan" id="subl">اشترك</a><a href="#subs" id="ownl">المشتركون<b id="ownb" hidden></b></a><a href="#grinder" id="hg" dir="ltr"></a><button type="button" id="mute" aria-pressed="false" aria-label="كتم الصوت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18V6L7.6 9.5z"/><path id="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.8 7.8 0 0 1 0 10.8"/><path id="w0" d="M16 9.8l4.6 4.6M20.6 9.8L16 14.4" hidden/></svg></button><button type="button" id="full" aria-label="وضع العرض"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>وضع العرض</span></button></div></header>
+<div id="spot">
+  <img class="flat2" id="openpic" data-src="burr_open.jpg" width="1000" height="1300" alt="" hidden>
+  <div class="flat2" id="dial" hidden><img id="facepic" data-src="burr_face.jpg" width="1000" height="1000" alt=""><svg id="dsvg" viewBox="0 0 340 340" aria-hidden="true"></svg><output id="hn" aria-hidden="true"></output></div>
+  <canvas id="pv" width="1024" height="1024" aria-hidden="true" hidden></canvas>
+  <div id="clock" hidden><div class="flat2" style="position:absolute;inset:0"><svg viewBox="0 0 340 340" fill="none" aria-hidden="true"><circle cx="170" cy="170" r="101.6" fill="#0a0a0a"/><circle cx="170" cy="170" r="148.8" stroke="#fff" stroke-opacity=".28" stroke-width="1.4"/><path id="tband" stroke="#f4f4f2" stroke-width="7.4"/><circle id="tarc" cx="170" cy="170" r="148.8" stroke="#e8283f" stroke-width="4.4" transform="rotate(-90 170 170)"/></svg></div><button class="mid" id="tm" type="button" style="position:absolute;inset:0;width:100%;height:100%"><span class="big" id="tmv">0.0</span><small id="tml"></small></button></div>
+</div>
+
+<style>
+main{position:relative;z-index:3;pointer-events:none;padding-inline:var(--pad)}main>*{pointer-events:auto}
+.view{width:min(100%,clamp(380px,36vw,680px));display:grid;grid-template-columns:minmax(0,1fr);gap:56px;padding-bottom:120px}
+.lead{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:var(--top) 0 44px}.lead p{text-wrap:pretty}.lead p.big{font-size:clamp(17px,1.3vw,24px);line-height:1.8;color:var(--mut)}
+.view.in .lead>*{animation:rise .75s cubic-bezier(.2,.7,.2,1) both}.view.in .lead>:nth-child(2){animation-delay:.07s}.view.in .lead>:nth-child(3){animation-delay:.14s}.view.in .lead>:nth-child(4){animation-delay:.21s}.view.in .lead>:nth-child(n+5){animation-delay:.28s}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.btn,.alt{font:400 17px/1.3 var(--f);min-height:58px;border-radius:99px;border:1px solid #0000;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:0 32px;text-align:center;text-decoration:none;transition:background-color .2s,border-color .2s}
+.btn{background:var(--ink);color:#0a0a0a}.btn:hover{background:#fff}.alt{background:#06060673;color:var(--ink);border-color:var(--hair)}.alt:hover{border-color:#fff;background:#ffffff14}.alt svg{flex:none}
+.lnk{background:none;border:0;color:var(--ink);padding:0;min-height:44px;font:300 16px/1.5 var(--f);display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline;text-decoration-color:var(--hair);text-decoration-thickness:1px;text-underline-offset:7px}.lnk:hover{text-decoration-color:#fff}.lnk.q{min-height:0;display:inline;font-size:inherit;color:inherit}
+label.btn,label.alt,label.lnk{position:relative;overflow:hidden}label>input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}label:focus-within{outline:2px solid #fff;outline-offset:4px}label.fl:focus-within,.duo label:focus-within{outline:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.row>.grow{flex:1 1 200px}.lks{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center}
+.msg{font-weight:400}.msg:empty{display:none}.msg.bad{color:#ff9aa5}
+.pick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;border:1px solid var(--line);border-radius:99px;padding:4px}.pick button{min-height:46px;border:0;border-radius:99px;background:none;color:var(--ink);font:300 16px/1.3 var(--f);cursor:pointer;padding:4px 10px}.pick button[aria-pressed=true]{background:var(--ink);color:#0a0a0a;font-weight:400}
+.tri{width:min(100%,440px);border-top:1px solid var(--line)}.tri div,.eq li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding:9px 0}.tri span,.eq span{color:var(--mut)}.tri b{font:300 23px/1.5 var(--f)}
+.two{display:grid;gap:60px}.eq{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}.eq b{font:300 19px/1.5 var(--f)}
+.step{display:flex;align-items:center;gap:8px;direction:ltr}.step button{flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--hair);background:none;color:var(--ink);font:200 26px/1 var(--f);cursor:pointer}.step button:hover{border-color:#fff}
+input.f,textarea.f{font:300 21px/1 var(--f);height:56px;width:100%;border-radius:18px;border:1px solid var(--hair);background:#0c0c0cd9;color:var(--ink);text-align:center;padding:0 10px}input.f:focus,textarea.f:focus{border-color:#fff}input.f::placeholder,textarea.f::placeholder{color:#8d8d8a}.t{text-align:start!important;font-size:17px!important;padding:0 18px!important}
+.fl{display:grid;gap:8px}.fl>span,.lab{font-weight:300;font-size:16px;color:var(--mut)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media (max-width:899px) and (max-aspect-ratio:5/4){body{font-size:16px}main{padding-inline:24px}.view{width:100%;max-width:600px;margin:auto;gap:46px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}.lead{min-height:0;justify-content:flex-start;gap:18px;padding:calc(var(--top) + var(--sp) + 22px) 0 0}h1{font-size:clamp(32px,9.6vw,50px)}.btn,.alt{min-height:56px}.lead>.row>*{flex:1 1 100%}.tri{width:100%}#v-v60 .lead>.row,#v-home .lead>.row{flex-wrap:nowrap;gap:10px}#v-v60 .lead>.row>*,#v-home .lead>.row>*{flex:1 1 0;padding:0 10px;font-size:16px}#v-v60 .lead>.row>:first-child,#v-v60 .lead>.row>.sell{flex-grow:1.5}#v-v60 .row{order:1}#mhome,#vleft{order:2}#tri{order:3}#v-v60 .lks{order:4}#v-v60 h1{font-size:clamp(30px,8.6vw,44px)}}
+@media (max-width:899px) and (max-aspect-ratio:5/4) and (max-height:720px){.lead{gap:13px;padding-top:calc(var(--top) + var(--sp) + 14px)}.lead p.big{line-height:1.7}}
+@media (max-width:899px) and (max-aspect-ratio:5/4) and (max-height:600px){h1,#v-v60 h1{font-size:28px}.lead{gap:11px}.lead p.big{font-size:15px;line-height:1.6}}
+@media (max-width:359px){.free #hg,.boss #hg{display:none}#v-v60 .lead>.row>*,#v-home .lead>.row>*{font-size:15px;padding:0 6px}}
+@media (min-width:1600px){body{font-size:19px}h2{font-size:24px}.btn,.alt{font-size:19px;min-height:64px;padding:0 38px}.lnk,.pick button,.fl>span,.lab,.go small{font-size:18px}.tri b{font-size:27px}.tri{width:min(100%,540px)}input.f{font-size:24px;height:62px}.step button{width:62px;height:62px}}
+@media (min-width:2200px){body{font-size:24px}h2{font-size:31px}.btn,.alt{font-size:24px;min-height:82px;padding:0 48px}.lnk,.pick button,.fl>span,.lab,.go small{font-size:23px}.tri b{font-size:35px}.tri{width:min(100%,700px)}input.f{font-size:30px;height:80px}.step button{width:80px;height:80px;font-size:34px}.view{width:min(100%,36vw)}.lead p.big{font-size:30px}}
+@media (min-width:900px) and (max-width:1180px){.lead>.row{flex-wrap:nowrap}.lead>.row>*{padding:0 22px;white-space:nowrap}}
+@media (max-width:899px) and (min-aspect-ratio:5/4){:root{--sp:min(41vw,74vh);--top:70px}.view{width:min(100%,44vw)}h1{font-size:30px}.lead{gap:13px}.lead p.big{font-size:15px}.btn,.alt{min-height:52px;font-size:15px}.lead>.row{flex-wrap:nowrap;gap:8px}.lead>.row>*{padding:0 18px;white-space:nowrap}#v-v60 .row{order:1}#mhome,#vleft{order:2}#tri{order:3}#v-v60 .lks{order:4}#spot{left:calc(27vw - var(--sp)/2);top:calc(56vh - var(--sp)/2)}}
+</style>
+<main>
+<section class="view" id="v-home"><div class="lead">
+  <h1>صوّر حبات بنّك، وخذ رقم طحنتها</h1>
+  <p class="big" id="hp">انثر حبات متفرقة على ورقة بيضاء وصوّرها من الأعلى. نقرأ التحميص، ثم نعطيك الرقم على مطحنتك.</p><p class="big" id="ex" hidden></p>
+  <div class="row" style="margin-top:10px"><label class="btn paid">صوّر حبات البن<input type="file" id="fbean" accept="image/*" capture="environment"></label><a class="btn sell" href="#plan">اشترك بـ100 ريال</a><button class="alt" id="again0" hidden></button></div>
+  <p class="msg" id="mbean" role="status"></p>
+  <div class="lks"><label class="lnk paid" id="pickb">اختر صورة<input type="file" id="fbean2" accept="image/*"></label><button class="lnk" id="demoB">جرّب بحبات مثال</button><span class="mut paid" id="drop" style="font-size:15px" hidden>أو اسحب الصورة إلى هنا</span></div>
+  <p class="mut note" id="left"></p>
+</div></section>
+
+<section class="view" id="v-scan" hidden><div class="lead" aria-live="polite"><h1 id="sh">نقرأ حباتك</h1><p class="big" id="sp"></p></div></section>
+
+<section class="view" id="v-v60" hidden>
+  <div class="lead">
+    <div><h1 id="wtxt"></h1><p class="vh" aria-live="polite">اطحن على <span class="n" id="hnum"></span></p><p class="mut" id="was" style="margin-top:6px"><span id="wsub"></span> <button class="lnk q" id="fix">غير صحيح؟</button></p></div>
+    <div class="pick" id="roast" role="group" aria-label="صحّح درجة التحميص" hidden></div>
+    <p class="big" id="hs"></p>
+    <div class="tri" id="tri"></div>
+    <div class="row"><label class="btn paid">صوّر الرشة بعد الطحن<input type="file" id="fgr" accept="image/*" capture="environment"></label><a class="btn sell" href="#plan">اشترك وصوّر الرشة</a><button class="alt" id="share" type="button"><span id="shl">بطاقة النتيجة</span></button></div>
+    <div class="lks"><label class="lnk paid">حبات ثانية<input type="file" id="fbean3" accept="image/*" capture="environment"></label><label class="lnk paid" id="pickg">اختر صورة رشة<input type="file" id="fgr2" accept="image/*" multiple></label><button class="lnk" id="demo">جرّب صورة رشة</button></div>
+    <p class="msg" id="mhome" role="status"></p>
+    <p class="mut note sell" id="vleft">خلصت محاولتك المجانية لهذا الشهر.</p>
+  </div>
+  <div class="two">
+    <div><h2>ذوقك</h2><p class="mut">أنعم يعطي جسمًا أثقل، وأخشن يعطي كوبًا أصفى.</p><div class="row" style="margin-top:18px;flex-wrap:nowrap;direction:ltr"><button class="alt" id="finer" style="flex:1;padding:0 10px">أنعم</button><b id="taste" style="flex:1.2;text-align:center"></b><button class="alt" id="coarser" style="flex:1;padding:0 10px">أخشن</button></div></div>
+    <div><h2>أعجبتك طحنة عند غيرك؟</h2><p class="mut">خذ رشة جافة من مقهى أو صديق وصوّرها على البطاقة. نعطيك رقمها على مطحنتك حتى لو لم تعرف مطحنته.</p><div class="row" style="margin-top:18px"><label class="alt grow paid">صوّر الرشة وانسخها<input type="file" id="fgr5" accept="image/*" capture="environment"></label><label class="alt paid">من الصور<input type="file" id="fgr6" accept="image/*" multiple></label><a class="alt sell" href="#plan">اشترك وانسخها</a></div></div>
+    <div><h2>كل المطاحن</h2><ul class="eq" id="eq"></ul><p class="mut" style="margin-top:14px;font-size:15px">محسوبة من نطاقات V60 المنشورة في Honest Coffee Guide، فهي نقطة بداية. رقم مطحنتك وحده يزداد دقة مع كل قياس تعتمده.</p></div>
+  </div>
+</section>
+
+<style>
+.go{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(18px,2.2vw,40px);margin-top:6px}.go small{display:block;font-size:16px;color:var(--mut)}.go b{display:block;font:200 clamp(44px,4vw,66px)/1.2 var(--f);color:var(--mut);direction:ltr}.go .to b{font:200 clamp(84px,8.6vw,150px)/1.12 var(--f);color:var(--ink)}.go .to b.lg{font-size:clamp(66px,6.6vw,112px)}.go svg{flex:0 1 92px;margin-bottom:clamp(22px,2.2vw,36px)}
+.pbar{height:2px;background:#ffffff2e}.pbar i{display:block;height:100%;width:0;background:var(--ink);transition:width .5s}.cnt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:15px;margin-top:10px;color:var(--mut)}
+.act{display:flex;gap:12px;flex-wrap:wrap}.act>*{flex:1 1 180px;padding:0 14px}.act.no .btn{order:2;background:none;color:var(--ink);border-color:var(--hair)}.act.no .alt{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+.tiles{display:grid;gap:12px}.tiles:empty{display:none}.tile{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.6}.tile canvas,.tile .no{flex:none;width:60px;height:60px;border-radius:50%;background:#f4f3f2}.tile .no{display:grid;place-items:center;font:300 28px/1 var(--f);color:#b3122a}.tile div:nth-child(2){flex:1}.tile .x{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);font:200 21px/1 var(--f);cursor:pointer}
+</style>
+<section class="view" id="v-shot" hidden><div class="lead">
+  <div aria-live="polite"><h1 id="r1" style="font-size:clamp(30px,2.9vw,56px)"></h1>
+    <div class="go" id="go"><div id="from"><small>طحنت على</small><b id="rx"></b></div><svg width="92" height="20" viewBox="0 0 92 20" fill="none" stroke="#a6a6a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="arr"><path d="M90 10H3M11 2L3 10l8 8"/></svg><div class="to"><small id="tol"></small><b id="ry"></b></div></div>
+    <p id="r2" class="mut" style="margin-top:12px"></p></div>
+  <div id="prog"><div class="pbar" role="progressbar" aria-label="عدد الحبيبات" aria-valuemin="0" aria-valuemax="2500" id="bar"><i></i></div><div class="cnt"><span id="cnt2"></span><span id="cnt"></span></div></div>
+  <div class="act" id="act"><button class="btn" id="keep"></button><label class="alt" id="again"><span id="agt">صوّر رشة ثانية</span><input type="file" id="fgr3" accept="image/*" capture="environment"></label></div>
+  <div class="tiles" id="tiles"></div>
+  <div id="src" style="display:grid;gap:18px"><div><div class="lab" style="margin-bottom:10px">من أين هذه الرشة؟</div><div class="pick" id="mode" role="group" aria-label="مصدر الرشة"><button data-m="mine">من مطحنتي</button><button data-m="copy">من غيري</button></div></div>
+    <div class="fl" id="usedrow"><span>طحنت على رقم</span><div class="step" id="used"></div></div></div>
+  <div class="lks"><button class="lnk" id="back">رجوع</button><label class="lnk">أضف من الصور<input type="file" id="fgr4" accept="image/*" multiple></label></div><p id="dn" class="mut" style="font-size:14px" hidden>صورة المثال: بن حقيقي طُحن على DF54 عند 60، من مشروع Jan Tielens المفتوح (رخصة MIT)، مركّب على بطاقتنا. قراءتها لا تدخل في معايرتك.</p>
+</div></section>
+
+<style>
+.ver{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}.ver h1{font-size:clamp(32px,3.1vw,60px)}.ver output{position:relative;flex:none;padding-top:30px;font:200 clamp(80px,7.6vw,136px)/1.04 var(--f);direction:ltr;text-align:center}.ver output::before{content:"";position:absolute;top:0;left:50%;width:2px;height:26px;margin-left:-1px;background:var(--red)}.ver output.lg{font-size:clamp(56px,5.2vw,92px)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.four div{border-radius:18px;border:1px solid var(--line);padding:10px 2px;text-align:center;font-size:14px;line-height:1.6;color:var(--mut)}.four .ok{background:var(--ink);color:#3a3a38;border-color:var(--ink)}.four b{display:block;font:300 21px/1.4 var(--f);color:var(--ink)}.four .ok b{color:#0a0a0a;font-weight:400}
+.cofs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cofs button{min-height:46px;border-radius:99px;border:1px solid var(--hair);background:none;color:var(--ink);font:300 16px/1.3 var(--f);padding:0 20px;cursor:pointer;overflow-wrap:anywhere}.cofs button[aria-pressed=true]{background:var(--ink);color:#0a0a0a;border-color:var(--ink);font-weight:400}
+.plot{position:relative;margin-top:16px}.plot svg{display:block;width:100%;height:220px;direction:ltr}.plot text{font:300 14px var(--f);fill:var(--mut)}.plot .dk{fill:var(--ink)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#0a0a0a;border-radius:99px;padding:5px 14px;font-size:14px;font-weight:400;white-space:nowrap;transform:translate(-50%,-135%)}
+.log{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}.log li{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);min-height:54px}.log b{font:300 20px/1 var(--f);min-width:2.6em;text-align:right}.log .sp{flex:1}.log span{color:var(--mut)}.log button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mut);font:200 22px/1 var(--f);cursor:pointer}.log button:hover{color:#fff}
+claude-share:not([hidden]){display:block}
+details{border-top:1px solid var(--line)}details summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}details summary::-webkit-details-marker{display:none}details summary::after{content:"+";font:200 26px/1 var(--f);color:var(--mut)}details[open] summary::after{content:"–"}
+</style>
+<section class="view" id="v-espresso" hidden>
+  <div class="lead">
+    <div class="ver" aria-live="polite"><div><h1 id="eh"></h1><p class="mut" id="ep" style="margin-top:8px"></p></div><output id="en" aria-label="رقم المطحنة"></output></div>
+    <div id="last4"><div class="lab">آخر الشوتات</div><div class="four" id="four"></div></div>
+    <div id="form" class="paid"><div class="g2" style="margin:0"><label class="fl"><span>الوقت، ثانية</span><input class="f n" id="et" inputmode="decimal" autocomplete="off"></label><label class="fl"><span>الوزن في الكوب، غرام</span><input class="f n" id="ey" inputmode="decimal" autocomplete="off"></label></div>
+      <div class="fl" style="margin-top:16px"><span>رقم المطحنة</span><div class="step" id="edial"></div></div>
+      <button class="btn" id="esave" style="width:100%;margin-top:20px">سجّل الشوت وأعطني الرأي</button><p class="msg bad" id="emsg" role="status" style="margin-top:12px"></p></div>
+    <div class="sell" id="esell"><p class="big">خلصت محاولتك المجانية لهذا الشهر. اشترك وسجّل شوتاتك بلا حد.</p><div class="row" style="margin-top:18px"><a class="btn" href="#plan">اشترك بـ100 ريال</a></div></div>
+    <p class="mut" id="goal"></p>
+  </div>
+  <div class="two">
+    <div id="cofbox"><h2>المحصول</h2><div class="cofs" id="cofs"></div><form class="row" id="addf" style="margin-top:14px" hidden><input class="f t" style="flex:1 1 160px;width:auto" id="cname" maxlength="40" placeholder="اسم المحصول" aria-label="اسم المحصول" autocomplete="off"><button class="btn">أضف</button></form>
+      <details style="margin-top:22px"><summary>غيّر الوصفة</summary><div class="g2" style="margin:4px 0 8px"><label class="fl"><span>الوقت المطلوب</span><input class="f n" id="rT" inputmode="decimal"></label><label class="fl"><span>الوزن المطلوب</span><input class="f n" id="rY" inputmode="decimal"></label></div></details></div>
+    <div id="hist"><h2 id="histh"></h2><p class="mut" id="histp"></p><div class="plot" id="plot"><svg role="img" aria-label="أوقات الشوتات مقابل الهدف"></svg></div><ul class="log" id="log"></ul><div class="row" id="bagrow" style="justify-content:space-between;margin-top:10px"><button class="lnk" id="bag">كيس جديد من نفس المحصول</button><button class="lnk" id="delc">احذف المحصول</button></div></div>
+  </div>
+</section>
+<section class="view" id="v-noesp" hidden><div class="lead"><h1 id="neh"></h1><p class="big">اختر مطحنة إسبريسو من صفحة «مطحنتي». تقدر تستخدم مطحنة للـV60 وأخرى للإسبريسو.</p><div class="row"><a class="btn" href="#grinder">اختر المطحنة</a></div></div></section>
+
+<style>
+#crops{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}#crops li{border-bottom:1px solid var(--line)}
+.crop{width:100%;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;background:none;color:var(--ink);font:300 16px/1.5 var(--f);text-align:start;padding:10px 0;cursor:pointer}.crop:hover .cn b,.crop[aria-pressed=true] .cn b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.cn{display:grid;min-width:0}.cn b{font:400 18px/1.5 var(--f);overflow-wrap:anywhere}.cn span{color:var(--mut);font-size:15px}.st{flex:none;color:var(--ink);font-size:15px;letter-spacing:1px;direction:ltr}.st i{font-style:normal;color:#ffffff38}
+.srch{position:relative}.srch input{padding-inline-start:48px!important}.srch svg{position:absolute;inset-inline-start:18px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:var(--mut);stroke-width:1.5;pointer-events:none}
+#recs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.rc{display:grid;gap:12px;padding:22px 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative}.rc[aria-current=true]::before{content:"";position:absolute;inset-block:22px;inset-inline-start:-18px;width:2px;background:var(--red)}
+.rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.rh b{font:400 17px/1.5 var(--f);overflow-wrap:anywhere}.rh>span{color:var(--mut);font-size:15px}
+.go.sm{margin:0;gap:clamp(14px,1.6vw,28px)}.go.sm b{font-size:clamp(30px,2.4vw,42px)}.go.sm .to b{font-size:clamp(46px,3.8vw,68px)}.go.sm svg{flex:0 1 64px;margin-bottom:clamp(14px,1.3vw,22px)}.go.sm small{font-size:14px;max-width:16em;overflow-wrap:anywhere}
+.rp{color:var(--mut);font-size:15px}.rn{font-size:16px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
+.ra{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}.ra .alt{min-height:48px;padding:0 22px;font-size:15px}.ra .lnk{font-size:15px}.ra .lnk[aria-pressed=true]{text-decoration-color:var(--ink)}
+.tf{display:grid;gap:16px}.tf .g2{margin:0}.duo.one{grid-template-columns:1fr}.stars{display:flex;gap:6px;direction:ltr;justify-content:flex-end}.stars button{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:none;color:#ffffff40;font:300 21px/1 var(--f);cursor:pointer}.stars button.on{color:var(--ink);border-color:var(--hair)}.stars button:hover{border-color:#fff}
+.cvout{display:flex;align-items:center;justify-content:center;border-color:var(--line)!important;background:none!important;font-size:30px!important;font-weight:200!important;direction:ltr}
+#tstat:empty{display:none}
+@media (max-width:899px) and (max-aspect-ratio:5/4){.rc[aria-current=true]::before{inset-inline-start:-12px}.stars button{width:46px;height:46px}}
+@media (min-width:1600px){.crop,.cn span,.rp,.st,.ra .lnk,.ra .alt{font-size:17px}.cn b,.rh b{font-size:20px}.rn{font-size:18px}}
+@media (min-width:2200px){.crop,.cn span,.rp,.st,.ra .lnk,.ra .alt{font-size:22px}.cn b,.rh b{font-size:26px}.rn{font-size:23px}.crop{min-height:88px}}
+</style>
+<section class="view" id="v-talk" hidden>
+  <div class="lead">
+    <div><h1>وصفات الناس لكل محصول</h1><p class="big" id="tp" style="margin-top:12px"></p></div>
+    <div class="row"><label class="srch grow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input class="f t" id="tq" type="search" maxlength="40" placeholder="ابحث عن محصول" aria-label="ابحث عن محصول أو محمصة" autocomplete="off"></label><button class="btn" id="tadd" type="button">أضف وصفتك</button></div>
+    <p class="msg" id="tstat" role="status"></p>
+    <ul id="crops" aria-label="المحاصيل"></ul>
+    <p class="mut note" id="tnone" hidden></p>
+  </div>
+  <div class="two">
+    <div id="rbox" hidden><h2 id="rh"></h2><p class="mut" id="rsub" style="margin-top:6px"></p><ul id="recs"></ul><p class="msg" id="rm" role="status" style="margin-top:12px"></p></div>
+    <div id="fbox"><h2 id="fh">أضف وصفتك</h2><p class="mut" style="margin:6px 0 18px">اكتب الرقم كما هو على مطحنتك، وكل من يفتح الوصفة يشوفه محوّلًا إلى مطحنته.</p>
+      <form class="tf" id="tform" novalidate>
+        <label class="fl"><span>المحصول</span><input class="f t" id="tc" maxlength="50" list="tcl" placeholder="مثل: إثيوبيا جوجي مغسول" autocomplete="off"></label><datalist id="tcl"></datalist>
+        <label class="fl"><span>المحمصة، اختياري</span><input class="f t" id="tr" maxlength="40" list="trl" autocomplete="off"></label><datalist id="trl"></datalist>
+        <div class="pick" id="tmth" role="group" aria-label="طريقة التحضير"><button type="button" data-m="v60" aria-pressed="true">V60</button><button type="button" data-m="esp" aria-pressed="false">إسبريسو</button></div>
+        <div class="duo one"><label><span>المطحنة</span><select id="tg"></select></label></div>
+        <label class="fl" id="tgnw" hidden><span>اسم المطحنة</span><input class="f t" id="tgn" maxlength="30" autocomplete="off"></label>
+        <div class="g2"><label class="fl"><span>رقم الطحنة</span><input class="f n" id="tx" inputmode="decimal" autocomplete="off"></label><label class="fl"><span>البن، غرام</span><input class="f n" id="td" inputmode="decimal" autocomplete="off"></label></div>
+        <div class="g2"><label class="fl"><span id="tol2">الماء، غرام</span><input class="f n" id="to" inputmode="decimal" autocomplete="off"></label><label class="fl"><span id="ttl">الوقت، دقيقة:ثانية</span><input class="f n" id="tt" inputmode="decimal" autocomplete="off" placeholder="3:00"></label></div>
+        <label class="fl" id="thw"><span>حرارة الماء، اختياري</span><input class="f n" id="th" inputmode="decimal" autocomplete="off" placeholder="93"></label>
+        <div class="fl"><span>تقييمك للمحصول</span><div class="stars" id="tst" role="radiogroup" aria-label="التقييم من 5"></div></div>
+        <label class="fl"><span>رأيك فيه</span><textarea class="f t" id="tn" maxlength="280" rows="3" placeholder="الطعم، الحموضة، الجسم، وأي نصيحة" style="height:auto;padding:14px 18px!important;line-height:1.7!important"></textarea></label>
+        <label class="fl"><span>اسمك في المجتمع</span><input class="f t" id="tw" maxlength="24" autocomplete="nickname"></label>
+        <button class="btn" id="tsend">انشر الوصفة</button>
+        <div class="lks"><button class="lnk" type="button" id="tcan" hidden>إلغاء التعديل</button></div>
+        <p class="msg" id="tm" role="status"></p>
+        <p class="mut note">اسمك ووصفتك ورأيك يشوفها كل من يفتح الصفحة.</p>
+      </form></div>
+    <div id="cvbox"><h2>حوّل رقمًا من مطحنة ثانية</h2><p class="mut" style="margin:6px 0 18px">شفت رقم طحنة في وصفة أو عند صديق؟ اختر مطحنته واكتب رقمه.</p>
+      <div class="tf"><div class="pick" id="cm" role="group" aria-label="طريقة التحضير"><button type="button" data-m="v60" aria-pressed="true">V60</button><button type="button" data-m="esp" aria-pressed="false">إسبريسو</button></div>
+        <div class="duo one"><label><span>مطحنته</span><select id="cg"></select></label></div>
+        <div class="g2"><label class="fl"><span>رقمه</span><input class="f n" id="cx" inputmode="decimal" autocomplete="off"></label><div class="fl"><span id="cyl">على مطحنتك</span><output class="f n cvout" id="cy" aria-live="polite">—</output></div></div>
+        <p class="mut note" id="cnote"></p></div></div>
+  </div>
+</section>
+
+<style>
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.duo label{position:relative;display:block}.duo span{position:absolute;top:11px;inset-inline-start:20px;font-size:14px;line-height:1.5;color:var(--mut);pointer-events:none}
+select{appearance:none;width:100%;height:78px;padding:30px 20px 4px 36px;border:1px solid var(--hair);border-radius:20px;background:#0c0c0cd9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='white' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") 18px 46px no-repeat;color:var(--ink);font:400 18px/1.4 var(--f);cursor:pointer;text-overflow:ellipsis}select:hover{border-color:#fff}select option{background:#141414;color:#fff;font:400 16px var(--f)}
+.card{position:relative;width:100%;background:#fff;border-radius:8px;overflow:hidden}.card img{display:block;width:100%;height:auto}.card svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cv{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;align-items:center;margin-top:18px}.how{margin:0;padding-inline-start:20px;display:grid;gap:10px;font-size:16px;line-height:1.65;color:var(--mut)}@media(max-width:520px){.cv{grid-template-columns:128px minmax(0,1fr);gap:18px}}
+</style>
+<section class="view" id="v-grinder" hidden>
+  <div class="lead"><h1>مطحنتي</h1>
+    <div class="duo"><label><span>للـV60</span><select id="sg"></select></label><label><span>للإسبريسو</span><select id="sge"></select></label></div>
+    <div id="oth" hidden><label class="fl"><span>اسم المطحنة</span><input class="f t" id="on" maxlength="30"></label><div class="g2"><label class="fl"><span>رقمك المعتاد للـV60</span><input class="f n" id="ou" inputmode="decimal"></label><label class="fl"><span>ميكرون لكل رقم</span><input class="f n" id="om" inputmode="decimal"></label></div><p class="mut" style="margin-top:10px;font-size:15px">اترك 25 إذا لم تعرف قيمة الرقم الواحد. القياسات تصححها.</p></div>
+    <div><h2 id="calh" style="font-size:24px"></h2><p id="calp" class="mut"></p><svg id="rule" viewBox="0 0 350 92" style="display:block;width:100%;max-width:520px;margin-top:16px;direction:ltr"></svg></div></div>
+  <div class="two">
+    <div><h2>بطاقة القياس</h2><p class="mut">للرشة المطحونة فقط. حبات البن تكفيها ورقة بيضاء.</p>
+      <div class="cv"><div class="card"><img src="card.png" width="2368" height="3360" loading="lazy" alt="بطاقة القياس: أربع علامات في الزوايا وشريط رمادي وخط طوله 80 مم"><svg id="cardsvg" viewBox="0 0 148 210" aria-hidden="true"></svg></div><ol class="how"><li>اطبعها على ورق غير لامع بمقاس 100%، لا «ملاءمة الصفحة».</li><li>رش البن متفرقًا داخل الإطار.</li><li>صوّر من الأعلى مع الفلاش، حتى تملأ البطاقة الشاشة.</li></ol></div>
+      <button class="btn" id="dl" style="width:100%;margin-top:22px" hidden>نزّل البطاقة للطباعة</button><p class="msg" id="mdl" role="status" style="margin-top:12px"></p><p class="mut" id="nodl" style="margin-top:14px;font-size:15px">اضغط مطوّلًا على صورة البطاقة واحفظها، ثم اطبعها.</p>
+      <div class="fl" style="margin-top:22px"><span>طول الخط الأسود بالمسطرة، مم</span><div class="step" id="lin"></div></div><p class="mut" style="margin-top:10px;font-size:15px">يكون 80 إذا طبعت بمقاس 100%. إذا اختلف فاكتب طوله ونصحح القياس.</p></div>
+    <div id="calbox"><h2>قياسات مطحنتك</h2><ul class="log" id="call"></ul></div>
+    <div><h2>الاشتراك</h2><p class="mut" id="mline"></p><div class="row" style="margin-top:18px"><a class="alt grow" id="mgo" href="#plan"></a><button class="lnk" id="gx2" type="button">أغلق وضع الزائر</button></div></div>
+    <div><h2>بياناتك</h2><p class="mut" id="syn"></p><div class="row" style="margin-top:18px"><button class="alt grow" id="cpy">انسخ نسخة احتياطية</button><button class="lnk" id="wipe">امسح كل شيء</button></div><p class="msg" id="mdata" role="status" style="margin-top:12px"></p>
+      <claude-share hidden><button class="alt" style="margin-top:8px;width:100%">شارك الصفحة مع غيرك</button></claude-share></div>
+    <div><details><summary>استرجع نسخة احتياطية</summary><textarea class="f t" id="rtx" rows="4" dir="ltr" aria-label="الصق النسخة هنا" placeholder="الصق النسخة هنا" style="height:auto;padding:14px 18px!important;line-height:1.6!important"></textarea><div class="row" style="margin:12px 0 18px"><button class="alt" id="rst">استرجع</button></div></details>
+    <details style="border-bottom:1px solid var(--line)"><summary>من أين جاءت الأرقام؟</summary><ul class="how" style="margin:4px 0 18px"><li>قراءة التحميص: شبكة عصبية صغيرة تدربت على 1,200 صورة حبة، وقرأت 96.8% صح من 400 صورة لم ترها.</li><li>أرقام البداية لكل مطحنة: نطاقات V60 المنشورة في Honest Coffee Guide.</li><li>ربط مقاس الحبيبات بالرقم: 16 صورة جوال حقيقية لبن مطحون على DF54 من مشروع Jan Tielens المفتوح.</li><li>أثر المطحنة على وقت الشوت: سجل مفتوح فيه 270 شوتًا على DF64 Gen 2 من مشروع coffee-tuner.</li><li>الهامش المعروض يغطي نحو 8 من كل 10 قياسات.</li></ul></details></div>
+  </div>
+</section>
+<style>
+html:not(.lock) .sell,.lock .paid,html:not(.guest) #gx2{display:none!important}.note{font-size:15px}.note:empty{display:none}
+#prow b{display:flex;align-items:baseline;justify-content:flex-end;flex-wrap:wrap;gap:0 14px;text-align:end;font-size:20px}#prow .lnk{font:300 15px/1.5 var(--f);color:var(--mut)}#prow .lnk:hover{color:var(--ink)}#v-plan .lead>:first-child{display:grid;gap:20px}#pgo{order:-1}
+#asks .btn{width:auto;height:auto;min-height:46px;padding:0 26px;background:var(--ink);color:#0a0a0a;font:400 16px/1.3 var(--f)}#asks div{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px}#asks span{font-size:15px;line-height:1.5}#asks b{min-width:0;white-space:nowrap}#asks li{min-height:66px;gap:12px;padding:8px 0}#asks [data-do=no]{margin-inline-start:-6px}
+#slist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:8px 0;min-height:0}#slist div{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}#slist b{flex:1 1 130px;font-size:18px;text-align:right;color:var(--mut)}#slist .lnk{width:auto;height:auto;min-height:44px;font:300 16px/1.5 var(--f);color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:7px}
+.nm{width:100%;height:46px;border:0;background:none;color:var(--ink);font:400 18px/1.4 var(--f);padding:0;text-align:start;text-overflow:ellipsis}.nm::placeholder{color:#8d8d8a;font-weight:300}#pay .fl{margin-top:18px}#pay input{direction:ltr;text-align:left!important}
+@media (max-width:899px) and (max-aspect-ratio:5/4){#v-plan .lead>:first-child{gap:10px}#v-plan .row{order:1}#pm{order:2}#prow{order:3}#pn{order:4}#v-plan .lks{order:5}#prow b{font-size:18px}}
+@media (max-width:899px) and (min-aspect-ratio:5/4){#v-plan .lead>:first-child{gap:8px}#v-plan .row{order:1}#pm{order:2}#prow{order:3}#pn{order:4}#v-plan .lks{order:5}#prow b{font-size:17px}}
+@media (min-width:1600px){.note,#asks span{font-size:17px}#prow b{font-size:24px}#prow .lnk{font-size:17px}#slist .lnk,#asks .btn{font-size:18px}.nm{font-size:20px}#subl{min-height:48px;padding:0 24px}}
+@media (min-width:2200px){.note,#asks span{font-size:22px}#prow b{font-size:31px}#prow .lnk{font-size:22px}#slist .lnk,#asks .btn{font-size:23px;min-height:60px}#slist b{font-size:24px}.nm{font-size:26px;height:60px}#subl{min-height:62px;padding:0 32px}}
+</style>
+<section class="view" id="v-plan" hidden><div class="lead">
+  <div aria-live="polite"><h1 id="ph"></h1><p class="big" id="pp"></p></div>
+  <div class="tri" id="prow"></div>
+  <div class="row"><a class="btn" id="paya" target="_blank" rel="noopener" hidden></a><button class="btn" id="payb" type="button" hidden></button><a class="btn" id="pgo" href="#v60" hidden>صوّر حبات البن</a><a class="alt" id="pwa" target="_blank" rel="noopener" hidden>أرسل الإيصال واتساب</a></div>
+  <p class="msg" id="pm" role="status"></p>
+  <p class="mut note" id="pn"></p>
+  <div class="lks"><a class="lnk" id="pback" href="#v60">رجوع</a><button class="lnk" id="gx" type="button" hidden>أغلق وضع الزائر</button></div>
+</div></section>
+
+<section class="view" id="v-subs" hidden>
+  <div class="lead">
+    <div><h1>المشتركون</h1><p class="big" id="oc" aria-live="polite" style="margin-top:8px"></p></div>
+    <div id="askbox" aria-live="polite" hidden><div class="lab">طلبات جديدة</div><ul class="log" id="asks"></ul></div>
+    <p class="msg" id="sm0" role="status"></p>
+    <form id="sf"><div class="g2" style="margin:0"><label class="fl"><span>رقم المشترك</span><input class="f n" id="snum" inputmode="numeric" autocomplete="off" maxlength="15"></label><label class="fl"><span>اسمه، لك فقط</span><input class="f t" id="sname" maxlength="40" autocomplete="off"></label></div><button class="btn" id="sgo" style="width:100%;margin-top:16px">فعّل 30 يوم</button></form>
+    <p class="msg" id="sm" role="status"></p>
+    <div class="lks"><button class="lnk" id="gon" type="button">جرّب الصفحة كزائر</button></div>
+  </div>
+  <div class="two">
+    <div id="lbox" hidden><h2>القائمة</h2><p class="msg" id="sm2" role="status"></p><ul class="log" id="slist"></ul></div>
+    <div id="pay"><h2>طريقة الدفع</h2><p class="mut">الصفحة ما تستقبل الفلوس بنفسها. حط رابط الدفع أو رقم الواتساب، وزر الاشتراك يفتحه للمشترك. بعد ما يوصلك المبلغ فعّله من هذي الصفحة.</p>
+      <label class="fl"><span>رابط الدفع</span><input class="f t" id="plink" inputmode="url" autocomplete="off" placeholder="https://" maxlength="400"></label>
+      <label class="fl"><span>رقم الواتساب</span><input class="f t" id="wa" inputmode="tel" autocomplete="off" placeholder="0501234567" maxlength="20"></label>
+      <div class="row" style="margin-top:18px"><button class="alt" id="shs" type="button">احفظ</button></div><p class="msg" id="shm" role="status" style="margin-top:12px"></p><p class="mut note" style="margin-top:12px">يظهران لكل من يفتح صفحة الاشتراك.</p></div>
+  </div>
+</section>
+</main>
+<style>
+@media (min-width:900px) and (max-height:700px){.lead{gap:15px;padding-bottom:22px}.lead p.big{line-height:1.65}.btn,.alt{min-height:52px}.tri div{padding:6px 0}.four div{padding:6px 2px}.four{margin-top:6px}input.f,.step button{height:50px}.step button{width:50px}#form .fl{gap:5px}#form>.fl{margin-top:11px!important}#esave{margin-top:14px!important}}
+@media (min-width:900px) and (max-height:560px){#v-v60 .row{order:1}#mhome,#vleft{order:2}#tri{order:3}#v-v60 .lks{order:4}}
+#stop{position:fixed;z-index:8;inset-inline-end:var(--pad);bottom:28px;opacity:0;transition:opacity .4s}.show.wake #stop,#stop:focus-visible{opacity:1}
+.show nav,.show .tools,.show #v-home .row,.show #left,.show #vleft,.show #pn,.show .lks,.show .two,.show #v-v60 .row,.show #fix,.show #roast,.show #mbean,.show #mhome{display:none!important}.show .logo{font-size:clamp(26px,2vw,42px)}.show h1{font-size:clamp(44px,4.7vw,150px)}.show .view{width:min(42vw,1300px);padding:0}.show .tri{width:min(100%,30vw)}.show .tri b{font-size:clamp(26px,2vw,60px)}.show .tri span{font-size:clamp(17px,1.3vw,38px)}.show .lead p.big{font-size:clamp(20px,1.65vw,50px)}.show #was{font-size:clamp(19px,1.5vw,44px)}.show #ex{min-height:1.8em}.show #ex[hidden]{display:block!important;visibility:hidden}.show:not(.wake),.show:not(.wake) *{cursor:none!important}
+dialog{border:1px solid #ffffff1f;padding:0;background:#0d0d0d;color:var(--ink);border-radius:28px;width:min(94vw,880px);max-height:94vh;overflow:auto}dialog::backdrop{background:#000000d9}
+.sh{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;padding:30px;align-items:center}.sh img{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#060606;object-fit:cover}.sh>div{display:grid;gap:20px}
+@media (max-width:699px){.sh{grid-template-columns:minmax(0,1fr);padding:20px;gap:20px}.sh img{max-height:54vh;width:auto;margin:auto}.sh>div{gap:14px}}
+</style>
+<button class="alt" id="stop" type="button" hidden>إنهاء العرض</button>
+<dialog id="dlg" aria-labelledby="dlt"><div class="sh"><img id="dli" alt="بطاقة النتيجة"><div><h2 id="dlt" tabindex="-1" style="font:200 34px/1.4 var(--f);outline:0">بطاقة النتيجة</h2><p class="mut">صورة طولية جاهزة للستوري وحالة الواتساب.</p><label class="fl"><span>اسم المحصول، اختياري</span><input class="f t" id="dln" maxlength="28" autocomplete="off" placeholder="مثل: إثيوبيا قوجي"></label><button class="btn" id="dls" type="button" hidden>احفظ الصورة</button><p class="mut" id="dlh">اضغط مطوّلًا على الصورة واحفظها، أو انقر عليها بالزر الأيمن في الكمبيوتر.</p><p class="msg" id="dlm" role="status"></p><button class="alt" id="dlx" type="button">إغلاق</button></div></div></dialog>
+
+<script src="engine.js"></script>
+<script src="model.js"></script>
+<script src="roast.js"></script>
+<script src="scene.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), M = BnModel, E = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), NEED = 2500;
+const on = (s, e, f) => $(s).addEventListener(e, f), nf = (v, d) => (+v.toFixed(d || 0)).toString(), big = n => n.toLocaleString('en-US');
+const PL = {'نقرة': ['نقرة واحدة', 'نقرتين', 'نقرات'], 'علامة': ['علامة واحدة', 'علامتين', 'علامات'], 'درجة': ['درجة واحدة', 'درجتين', 'درجات'], 'رقم': ['رقم واحد', 'رقمين', 'أرقام'], 'خطوة': ['خطوة', 'خطوتين', 'خطوات'], 'حبة': ['حبة واحدة', 'حبتين', 'حبات']};
+const word = (v, u) => { const n = Math.round(v * 2) / 2, p = PL[u]; return n === .5 ? 'نصف ' + u : n === 1 ? p[0] : n === 2 ? p[1] : nf(n, 1) + ' ' + (n > 2 && n < 11 && n % 1 === 0 ? p[2] : u); };
+const by = (v, u) => { const w = word(v, u); return 'ب' + (/^\d/.test(w) ? 'ـ' : '') + w; }, MG = 1.28;            // margins shown cover 8 readings in 10
+/* ---------- saved state ---------- */
+const KEY = 'bnogram:v1', blank = () => ({main: {g: 'df54', ge: 'df54', other: {name: '', usual: 20, um: 25}, roast: 'medium', bean: null, taste: 0, free: 0, tgt: null, line: 80, cal: {}, cur: '', upd: 0}, cof: {}});
+let S = blank(); try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.main) { S.main = {...S.main, ...o.main}; S.cof = o.cof || {}; } } catch {}
+let col = null, sync = 'local', qt = 0, busy = false, tries = 0; const qd = new Set(), copy = v => JSON.parse(JSON.stringify(v));
+const local = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+function save(id) { const d = id === 'main' ? S.main : S.cof[id]; if (d) d.upd = Math.max(Date.now(), (d.upd || 0) + 1); local(); qd.add(id); kick(700); }
+function kick(ms) { clearTimeout(qt); if (col) qt = setTimeout(flush, ms); }
+async function flush() {
+  if (busy) return kick(400); busy = true;
+  for (const id of [...qd]) {
+    const d = id === 'main' ? S.main : S.cof[id]; qd.delete(id); if (!d) continue; const x = copy(d); delete x.cur;
+    try { await col.doc(id === 'main' ? 'main' : 'c-' + id).set(x); tries = 0; sync = 'on'; }
+    catch (e) { const stop = ['invalid_argument', 'quota_exceeded', 'revoked', 'not_granted', 'capability_disabled', 'capability_removed', 'transform_error'].includes(e && e.code); qd.add(id); if (stop || ++tries > 6) { col = null; sync = 'local'; } else kick(3000 * tries); break; }
+  }
+  busy = false; synText();
+}
+const join = (a, b) => { const n = (a.upd || 0) >= (b.upd || 0) ? a : b; if (n.del) return {...n, shots: [], gone: []}; const gone = [...new Set([...(a.gone || []), ...(b.gone || [])])], m = new Map(); for (const s of [...(a.shots || []), ...(b.shots || [])]) if (!gone.includes(s.at)) m.set(s.at, s); return {...n, gone, shots: [...m.values()].sort((p, q) => p.at - q.at).slice(-80)}; };
+const sig = c => [c.upd || 0, c.del || 0, (c.shots || []).map(s => s.at), (c.gone || []).length].join('|');
+function got(snap, c) {
+  const sure = !(snap.metadata && snap.metadata.fromCache), seen = new Set(); let ch = false, lv = null;
+  for (const d of snap.docs) {
+    const v = d.data(); if (v && d.id === 'live') { lv = copy(v); continue; } if (!v || (d.id !== 'main' && !d.id.startsWith('c-'))) continue; const x = copy(v), k = d.id === 'main' ? 'main' : d.id.slice(2); seen.add(k);
+    if (k === 'main') { const f = Math.max(+x.free || 0, +S.main.free || 0), f0 = +S.main.free || 0; if ((x.upd || 0) > (S.main.upd || 0)) { S.main = {...blank().main, ...x, cur: S.main.cur}; ch = true; } else if (sure && (S.main.upd || 0) > (x.upd || 0)) qd.add(k); S.main.free = f; if (f !== f0) ch = true; if (sure && f !== (+x.free || 0)) qd.add(k); }
+    else { const m = S.cof[k], j = m ? join(m, x) : x; if (!m || sig(j) !== sig(m)) { S.cof[k] = j; ch = true; } if (sure && sig(j) !== sig(x)) qd.add(k); }
+  }
+  if (sure) { for (const k of [...(S.main.upd ? ['main'] : []), ...Object.keys(S.cof)]) if (!seen.has(k)) qd.add(k); col = c; sync = 'on'; }
+  if (ch) { D0 = ''; local(); all(); } synText(); if (qd.size) kick(300); onLive(lv, sure);
+}
+async function connect() {
+  try {
+    if (!window.claude || !claude.use) return; const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]), id = user && await user.id(); if (!db || !id) return;
+    const c = db.collection('data/users/' + id); c.onSnapshot(s => got(s, c), () => { col = null; sync = 'local'; synText(); });
+  } catch { sync = 'local'; synText(); }
+}
+const synText = () => { hp(); $('#syn').textContent = sync === 'on' ? 'معايرتك وشوتاتك محفوظة في حسابك، وتظهر على أجهزتك الأخرى. القياس يتم داخل جهازك، وآخر صورة حبات فقط تُحفظ مصغّرة في حسابك حتى تظهر على شاشة العرض.' : 'معايرتك وشوتاتك محفوظة في هذا المتصفح فقط، فخذ نسخة احتياطية بين وقت وآخر. الصور لا تُرفع، والقياس يتم داخل جهازك.'; };
+/* ---------- grinders ---------- */
+const G = id => id === 'other' ? M.custom(S.main.other) : M.GR.find(g => g.id === id) || M.GR[0], g = () => G(S.main.g), ge = () => G(S.main.ge);
+const unit = extra => M.unit(g(), [...(S.main.cal[S.main.g] || []), ...(extra || [])]), target = () => (S.main.tgt ? S.main.tgt.u : M.ROAST[S.main.roast].u) + S.main.taste * 15;
+const clampX = (G, x) => Math.max(G.lo, Math.min(G.hi, x)), snap = (G, x) => clampX(G, Math.round(x / G.st) * G.st);
+/* ---------- drawn dial, for devices without 3D ---------- */
+const FONT = '"Readex Pro","IBM Plex Sans Arabic",sans-serif', isFlat = () => document.documentElement.classList.contains('flat');
+let D0 = ''; const fit = (el, t) => { el.textContent = t; el.classList.toggle('lg', String(t).replace('.', '').length > 2 || (String(t).length > 2 && el.id === 'en')); };
+const ticksOf = G => { const k = Math.min(G.cap || 12, 340 / (G.hi - G.lo)), s = [1, 2, 5, 10].find(q => q * k >= 3.2 && G.mj % q === 0) || G.mj, t = []; let L = G.mj; while (L * k < 27) L += G.mj; for (let i = G.lo; i <= G.hi + 1e-6; i += s) t.push({a: (i - G.lo) * k, mj: (i - G.lo) % G.mj === 0, t: (i - G.lo) % L === 0 ? G.f(i) : null}); return {k, t}; };
+function dial(G, x) {
+  if (!isFlat()) return; const {k, t} = ticksOf(G), key = [G.id, G.n, G.hi, G.top].join();
+  if (key !== D0) {
+    D0 = key; $('#dsvg').innerHTML = `<g id="ring">${t.map(q => `<g transform="rotate(${q.a.toFixed(2)} 170 170)"><path d="M170 ${q.mj ? 18.8 : 23}V27.3" stroke="#fff" stroke-opacity="${q.mj ? .95 : .45}" stroke-width="${q.mj ? .9 : .7}"/>${q.t != null ? `<text x="170" y="15" text-anchor="middle" fill="#fff" font-family='${FONT}' font-weight="300" font-size="10.4">${E(q.t)}</text>` : ''}</g>`).join('')}</g><path d="M170 2.5V29" stroke="#e8283f" stroke-width="1.6"/><text x="170" y="108" text-anchor="middle" fill="#3b3029" font-family='${FONT}' font-size="11.6" direction="rtl">${G.top || 'اطحن على'}</text><text x="170" y="246" text-anchor="middle" fill="#3b3029" font-family='${FONT}' font-size="${G.top ? 11.6 : 9}">${E(G.n)}</text>`;
+  }
+  $('#ring').style.transform = `rotate(${-(clampX(G, x) - G.lo) * k}deg)`;
+}
+/* ---------- steppers ---------- */
+function stepper(id, get, set, fmt, parse, st) {
+  const h = $(id); h.innerHTML = `<button type="button" aria-label="أقل">−</button><input class="f n" id="${id.slice(1)}-i" inputmode="decimal" autocomplete="off" aria-label="الرقم"><button type="button" aria-label="أكثر">+</button>`;
+  const [a, b] = h.querySelectorAll('button'), i = h.querySelector('input'), show = () => { if (document.activeElement !== i) i.value = fmt(get()); };
+  a.onclick = () => { set(get() - st()); i.value = fmt(get()); }; b.onclick = () => { set(get() + st()); i.value = fmt(get()); };
+  i.onchange = () => { const v = parse(i.value); if (isFinite(v)) set(v); i.value = fmt(get()); }; i.onfocus = () => i.select(); return show;
+}
+let used = null, eX = null; const usedX = () => used == null ? snap(g(), unit().dial(target())) : used;
+const showUsed = stepper('#used', usedX, v => { used = clampX(g(), v); res(); }, v => g().f(v), s => g().p(s), () => g().st * (g().st < 1 ? 2 : 1));
+const cof = () => S.cof[S.main.cur], showE = stepper('#edial', () => eX == null ? advice().x : eX, v => { eX = clampX(ge(), v); }, v => ge().f(v), s => ge().p(s), () => ge().st);
+const showL = stepper('#lin', () => S.main.line, v => { S.main.line = Math.max(50, Math.min(120, Math.round(v * 2) / 2)); save('main'); }, v => nf(v, 1), M.num, () => .5);
+/* ---------- photos ---------- */
+let W, seq = 0; const wait = new Map();
+function wk() { if (W === undefined) try { W = new Worker('engine.js'); W.onmessage = e => { const f = wait.get(e.data.id); wait.delete(e.data.id); f && f(e.data.r); }; W.onerror = () => { W = null; for (const f of wait.values()) f({ok: false, code: 'worker'}); wait.clear(); }; } catch { W = null; } return W; }
+async function pixels(file, cap) {
+  let b; const img = u => new Promise((y, n) => { const i = new Image; i.onload = () => y(i); i.onerror = n; i.src = u; });
+  if (typeof file === 'string') try { file = await (await fetch(file)).blob(); } catch { b = await img(file); }
+  if (!b) try { b = await createImageBitmap(file, {imageOrientation: 'from-image'}); } catch { b = await img(URL.createObjectURL(file)); }
+  const w = b.naturalWidth || b.width, h = b.naturalHeight || b.height, k = Math.min(1, (cap || 4096) / Math.max(w, h)), c = document.createElement('canvas'); c.width = w * k | 0; c.height = h * k | 0; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(b, 0, 0, c.width, c.height); return x.getImageData(0, 0, c.width, c.height);
+}
+async function measure(kind, file, opt) {
+  let im; try { im = await pixels(file); } catch { return {ok: false, code: 'error'}; }
+  if (wk()) { const r = await new Promise(y => { const id = ++seq; wait.set(id, y); W.postMessage({id, kind, opt, img: {data: im.data, width: im.width, height: im.height}}, [im.data.buffer]); }); if (r.code !== 'worker') return r; im = await pixels(file); }
+  await new Promise(y => setTimeout(y, 40)); try { return kind === 'beans' ? Bnogram.beans(im) : Bnogram.grains(im, opt); } catch (x) { return {ok: false, code: x.code || 'error'}; }
+}
+const WHY = {few: 'الحبيبات قليلة جدًا. رش أكثر قليلًا.', crowd: 'البن متكتل. وزّعه أكثر ثم أعد التصوير.', shadow: 'ظل حول الحبيبات يكبّر المقاس. شغّل الفلاش وصوّر من الأعلى.', blur: 'الصورة غير حادة. ثبّت الجوال والمس الشاشة للتركيز.', far: 'البطاقة بعيدة. قرّب حتى تملأ الشاشة.', card: 'وجدت العلامات لكن شكل البطاقة غير واضح. صوّر من الأعلى مباشرة.', strip: 'الشريط الرمادي غير واضح. تأكد أنه ظاهر ونظيف.', nobeans: 'لم أجد حبات في الصورة. انثر الحبات متفرقة وصوّرها من الأعلى.', paper: 'أحتاج أرى ورقة بيضاء حول الحبات، لأنها مرجع اللون. انثرها متفرقة على ورقة وصوّرها من الأعلى.', green: 'هذه حبوب خضراء قبل التحميص. صوّر حبات محمّصة.', error: 'تعذّرت قراءة الصورة. جرّب صورة JPG.'};
+const why = c => /^marks/.test(c) ? 'لم أجد علامات البطاقة الأربع. أدخلها كلها في الصورة ولا تغطها بالبن.' : WHY[c] || WHY.error;
+/* ---------- 3D stage ---------- */
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches, stacked = matchMedia('(max-width:899px) and (max-aspect-ratio:5/4)'), nap = ms => new Promise(y => setTimeout(y, ms));
+const spotAt = () => { const r = $('#spot').getBoundingClientRect(), c = $('#gl').getBoundingClientRect(), w = c.width || innerWidth, h = c.height || innerHeight; return {x: (r.left + r.width / 2 - c.left) / w, y: (r.top + r.height / 2 - c.top) / h, r: r.width / 2 / h}; };
+let G3 = null, parked = null, K3 = '', playing = false, fell = null; const down = () => new Promise(y => { fell = y; }), flat = () => { G3 = null; if (fell) fell(); document.documentElement.classList.add('flat'); D0 = ''; for (const i of document.querySelectorAll('#spot img')) i.src = i.dataset.src; };
+try { if (!still && BnStage.supported()) G3 = BnStage.mount($('#gl'), {layout: spotAt, small: Math.min(innerWidth, innerHeight) < 600, manual: !!window.__lab, slow: () => { flat(); all(); }}); } catch {} if (!G3) flat(); else { window.__S = window.__lab ? G3 : 0; const gl = $('#gl'); gl.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!G3) return; parked = G3; parked.pause(true); flat(); all(); });     // a phone may drop the scene while its camera is open: stills take over, then the scene returns
+  gl.addEventListener('webglcontextrestored', () => { if (!parked) return; G3 = parked; parked = null; document.documentElement.classList.remove('flat'); K3 = ''; G3.revive(); if (S.main.bean) G3.roast(S.main.roast, S.main.bean.rgb, true); drift(); all(); }); }
+addEventListener('resize', () => { if (G3) { G3.resize(); drift(); } }); stacked.addEventListener('change', () => { gate(); all(); }); const drift = () => { if (G3) G3.pause($('#dlg').open || (stacked.matches && scrollY > $('#gl').clientHeight * .82)); };
+const fonts = document.fonts ? Promise.race([Promise.all([['600 90px', '0123456789.'], ['300 40px', '0123456789.'], ['400 40px', 'اطحن على DF54'], ['200 60px', 'تحميص 0123']].map(([f, t]) => document.fonts.load(f + ' "Readex Pro"', t))), nap(2500)]).catch(() => 0) : Promise.resolve();
+fonts.then(() => { K3 = ''; if (G3) { G3.retype(); all(); } });
+const coarse = u => Math.max(.82, Math.min(1.28, .82 + (u - 400) / 300 * .46));
+function collar(G, x, now) { if (!G3) return; const {k, t} = ticksOf(G), key = [G.id, G.n, G.hi].join(); if (key !== K3) { K3 = key; G3.dial({ticks: t}); } G3.words(G.top || 'اطحن على', G.n, G.top ? .3 : 0); G3.turn((clampX(G, x) - G.lo) * k, now); }
+function stage(v) {
+  $('#pv').hidden = v !== 'scan' && v !== 'shot'; if (!G3) return; G3.timer(v === 'espresso' ? clk : null); if (playing) return;
+  if (v === 'v60' || v === 'grinder') { const G = g(), x = unit().dial(target()); collar(G, x); G3.show(G.f(clampX(G, x)), {size: coarse(target())}); G3.ring(1); }
+  else if (v === 'talk') { const f = tfocus(); if (f) { collar(f.G, f.x); G3.show(f.s, {size: f.u ? coarse(f.u) : .9}); G3.ring(1); } else { if (G3.phase === 'num' || G3.phase === 'grind') G3.idle(); G3.ring(1); } }
+  else if (v === 'plan' || v === 'subs') { const R = v === 'plan' ? month30() : crowd(); collar(R, R.at); G3.show(R.say, {size: 1}); G3.ring(1); }
+  else if (v === 'scan' || v === 'shot' || v === 'espresso') { if (G3.phase === 'num' || G3.phase === 'grind') G3.idle(); G3.ring(1); if (v === 'espresso') G3.plate(null); } else G3.idle();
+}
+/* the plate can carry a picture: beans lifted off their paper, or the measured grounds */
+const PV = $('#pv'); PV.width = PV.height = Math.min(innerWidth, innerHeight) < 600 ? 768 : 1024; const PX2 = PV.getContext('2d', {willReadFrequently: true}), PS = PV.width, blankPlate = () => { PX2.setTransform(1, 0, 0, 1, 0, 0); PX2.fillStyle = '#fff'; PX2.fillRect(0, 0, PS, PS); }, putPlate = () => { if (G3) G3.plate(PV); }; blankPlate();
+const picture = u => new Promise((y, n) => { const i = new Image; i.onload = () => y(i); i.onerror = n; i.src = u; });
+async function layBeans(d) {
+  const im = await picture(d.url), B = d.beans, ar = d.ar; let x0 = 1, x1 = 0, y0 = 9, y1 = 0, len = 0; for (const b of B) { x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x); y0 = Math.min(y0, b.y / ar); y1 = Math.max(y1, b.y / ar); len += Math.max(b.w, b.h / ar) / B.length; }
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, far = Math.max(...B.map(b => Math.hypot(b.x - cx, b.y / ar - cy) + Math.max(b.w, b.h / ar) / 2)), k = Math.min(.86 / far, .52 / len) * PS / 2, T = (x, y) => [(x - cx) * k + PS / 2, (y / ar - cy) * k + PS / 2], [X, Y] = T(0, 0), cv = n => { const c = document.createElement('canvas'); c.width = c.height = n; return [c, c.getContext('2d', {willReadFrequently: true})]; };
+  const [a, ax] = cv(PS); ax.imageSmoothingQuality = 'high'; ax.drawImage(im, X, Y, k, k / ar); const src = ax.getImageData(0, 0, PS, PS), p = src.data;
+  const N = 72, [s, sx] = cv(N); sx.drawImage(a, 0, 0, N, N); const sm = sx.getImageData(0, 0, N, N), q = sm.data, w = new Float32Array(N * N), r = Math.max(2, Math.ceil(len * k / PS * N * .62)); for (let i = 0; i < w.length; i++) w[i] = q[i * 4 + 3] > 250 ? q[i * 4] + q[i * 4 + 1] + q[i * 4 + 2] : -1;      // the paper's own colour around each bean
+  const pd = sx.createImageData(N, N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let m = -1, at = y * N + x; for (let j = Math.max(0, y - r); j <= Math.min(N - 1, y + r); j++) for (let i = Math.max(0, x - r); i <= Math.min(N - 1, x + r); i++) if (w[j * N + i] > m) { m = w[j * N + i]; at = j * N + i; } const o = (y * N + x) * 4; for (let c = 0; c < 3; c++) pd.data[o + c] = m < 0 ? 255 : q[at * 4 + c]; pd.data[o + 3] = 255; } sx.putImageData(pd, 0, 0);
+  const [pc, px] = cv(PS); px.imageSmoothingQuality = 'high'; px.drawImage(s, 0, 0, PS, PS); const paper = px.getImageData(0, 0, PS, PS).data, E1 = B.map(b => { const [x, y] = T(b.x, b.y); return {x, y, rx: b.w * k / 2, ry: b.h / ar * k / 2, c: b.c}; });
+  px.clearRect(0, 0, PS, PS); for (const e of E1) { px.save(); px.translate(e.x, e.y); px.scale(e.rx * 1.5, e.ry * 1.5); const gr = px.createRadialGradient(0, 0, .70, 0, 0, 1); gr.addColorStop(0, '#000'); gr.addColorStop(1, '#0000'); px.fillStyle = gr; px.fillRect(-1, -1, 2, 2); px.restore(); } const mask = px.getImageData(0, 0, PS, PS).data;
+  for (let i = 0; i < p.length; i += 4) { const m = mask[i + 3] / 255; for (let c = 0; c < 3; c++) p[i + c] = m ? 255 * (1 - m * (1 - Math.min(1, p[i + c] / Math.max(40, paper[i + c]) * 1.02))) : 255; p[i + 3] = 255; }
+  return n => { PX2.putImageData(src, 0, 0); PX2.lineWidth = PS * .0042; for (const e of E1.slice(0, n)) { PX2.strokeStyle = e.c === d.cls ? '#d81f37' : '#8a8a86'; PX2.setLineDash(e.c === d.cls ? [] : [PS * .012, PS * .009]); PX2.beginPath(); PX2.ellipse(e.x, e.y, e.rx + PS * .012, e.ry + PS * .012, 0, 0, 7); PX2.stroke(); } PX2.setLineDash([]); putPlate(); };
+}
+function layGrounds(v) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), d = new Uint8ClampedArray(v.data); c.width = v.width; c.height = v.height; for (let i = 0; i < d.length; i += 4) { const t = d[i] === d[i + 1] ? Math.min(1, d[i] / 240) : .12; d[i] = 58 + 197 * t; d[i + 1] = 36 + 219 * t; d[i + 2] = 25 + 230 * t; } x.putImageData(new ImageData(d, v.width, v.height), 0, 0);
+  blankPlate(); PX2.imageSmoothingQuality = 'high'; PX2.drawImage(c, 0, 0, PS, PS); putPlate();
+}
+/* sound: a small motor, cracking beans, clicks of the collar. Nothing plays until a tap allows it. */
+let AC = null, mute = false; try { mute = localStorage.getItem('bnogram:mute') === '1'; } catch {}
+const snd = {
+  wake() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch {} },
+  noise(t, d, f, q, g, type) { const n = AC.createBufferSource(), b = AC.createBuffer(1, Math.max(1, AC.sampleRate * d | 0), AC.sampleRate), D = b.getChannelData(0), F = AC.createBiquadFilter(), G = AC.createGain(); for (let i = 0; i < D.length; i++) D[i] = Math.random() * 2 - 1; n.buffer = b; F.type = type || 'bandpass'; F.frequency.value = f; F.Q.value = q; n.connect(F).connect(G).connect(AC.destination); n.start(t); return G.gain; },
+  grind(d) { if (!AC || mute || AC.state !== 'running') return; const t = AC.currentTime + .02; let g = this.noise(t, d + .5, 1150, .7); g.setValueAtTime(.0001, t); g.exponentialRampToValueAtTime(.085, t + .5); g.setValueAtTime(.085, t + d - .5); g.exponentialRampToValueAtTime(.0001, t + d + .4); g = this.noise(t, d + .4, 210, 1.4); g.setValueAtTime(.0001, t); g.exponentialRampToValueAtTime(.16, t + .35); g.setValueAtTime(.16, t + d - .6); g.exponentialRampToValueAtTime(.0001, t + d + .3);
+    const o = AC.createOscillator(), f = AC.createBiquadFilter(), k = AC.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(58, t); o.frequency.exponentialRampToValueAtTime(96, t + .5); o.frequency.setValueAtTime(96, t + d - .5); o.frequency.exponentialRampToValueAtTime(52, t + d + .3); f.type = 'lowpass'; f.frequency.value = 340; k.gain.setValueAtTime(.0001, t); k.gain.exponentialRampToValueAtTime(.05, t + .4); k.gain.setValueAtTime(.05, t + d - .5); k.gain.exponentialRampToValueAtTime(.0001, t + d + .3); o.connect(f).connect(k).connect(AC.destination); o.start(t); o.stop(t + d + .5);
+    for (let i = 0; i < 46; i++) { const a = t + .35 + Math.pow(Math.random(), .8) * (d - .7), c = this.noise(a, .03, 1500 + Math.random() * 3200, 2.2); c.setValueAtTime(.05 + Math.random() * .12, a); c.exponentialRampToValueAtTime(.0001, a + .028); } },
+  clicks(n) { if (!AC || mute || AC.state !== 'running') return; let t = AC.currentTime; for (let i = 0; i < n; i++) { const c = this.noise(t, .02, 2600, 5); c.setValueAtTime(.16, t); c.exponentialRampToValueAtTime(.0001, t + .018); t += .045 + .15 * Math.pow(i / n, 3); } }
+};
+const icons = () => { $('#mute').setAttribute('aria-pressed', mute); $('#mute').setAttribute('aria-label', mute ? 'شغّل الصوت' : 'كتم الصوت'); $('#w1').style.display = mute ? 'none' : ''; $('#w0').removeAttribute('hidden'); $('#w0').style.display = mute ? '' : 'none'; }; icons();
+on('#mute', 'click', () => { mute = !mute; try { localStorage.setItem('bnogram:mute', mute ? '1' : '0'); } catch {} icons(); snd.wake(); if (!mute) setTimeout(() => snd.clicks(3), 60); });
+/* ---------- V60 ---------- */
+let mode = 'mine', ph = [], meas = false;
+const good = () => ph.filter(p => p.use), grains = () => good().reduce((a, p) => a + p.r.n, 0), size = () => { let a = 0, b = 0; for (const p of good()) for (const x of p.r.d) { a += x * x * x; b += x * x; } return a / b * S.main.line / 80; };
+function v60() {
+  const G = g(), U = unit(), x = U.dial(target()), n = G.f(clampX(G, x)), b = S.main.bean, t = S.main.taste, u = target(), tg = S.main.tgt;
+  $('#hnum').textContent = `${n} على ${G.n}`; fit($('#hn'), n); $('#hs').textContent = U.n ? `معايَر على مطحنتك بهامش ${word(Math.max(1, Math.round(U.sd(u) * MG)), G.u)}.` : 'هذا رقم بداية، ويصير أدق لما تصوّر أول رشة بعد الطحن.'; dial(G, x);
+  $('#wtxt').textContent = tg ? tg.n : `تحميص ${CL[S.main.roast]}`; $('#wsub').textContent = tg ? 'رقمها محوّل إلى مطحنتك.' : b && b.n ? `قرأناه من ${word(b.n, 'حبة')}.` : 'حسب اختيارك.'; $('#fix').hidden = !!tg; $('#fix').textContent = b && b.n ? 'غير صحيح؟' : 'غيّره';
+  $('#roast').innerHTML = Object.entries(CL).map(([k, r]) => `<button type="button" data-r="${k}" aria-pressed="${!tg && S.main.roast === k}">${r}</button>`).join('');
+  const at = x => { const p = M.u2x(x, u); return p < x.lo - .5 || p > x.hi + .5 ? '—' : x.f(p); }, rest = M.GR.filter(x => x.id !== S.main.g); $('#taste').textContent = t ? `${t > 0 ? 'أخشن' : 'أنعم'} ${by(Math.abs(t), 'خطوة')}` : 'متوازن';
+  $('#tri').innerHTML = ['ode2', 'c40', 'kultra', 'df54'].map(i => rest.find(x => x.id === i)).filter(Boolean).slice(0, 3).map(x => `<div><span dir="ltr">${x.n.replace(/^(Fellow|1Zpresso) /, '')}</span><b class="n">${at(x)}</b></div>`).join('');
+  $('#eq').innerHTML = rest.map(x => `<li><span dir="ltr">${x.n}</span><b class="n">${at(x)}</b></li>`).join('');
+}
+function res() {
+  const n = grains(), ok = n > 0, G = g(), bad = ph[ph.length - 1], show = (i, v) => $(i).hidden = !v, demo = good().some(p => p.demo);
+  for (const i of ['#go', '#prog', '#src']) show(i, ok); show('#keep', ok ? !demo : !meas && bad && bad.r); show('#again', !meas || ok); show('#dn', demo); $('#act').classList.toggle('no', !ok); $('#agt').textContent = ok ? 'صوّر رشة ثانية' : 'صوّر من جديد';
+  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode)); show('#usedrow', ok && mode === 'mine'); showUsed();
+  
+  if (!ok) { $('#r1').textContent = meas ? 'أقيس الحبيبات…' : 'هذه الصورة لا تكفي للقياس'; $('#r2').textContent = meas ? 'ثوانٍ قليلة، والصورة لا تغادر جهازك.' : bad ? bad.why : ''; $('#keep').textContent = 'احتسبها رغم ذلك'; return; }
+  $('#bar').setAttribute('aria-valuenow', Math.min(NEED, n)); $('#bar i').style.width = Math.min(100, n / NEED * 100) + '%'; $('#cnt').textContent = `${big(n)} من ${big(NEED)} حبيبة`; $('#cnt2').textContent = meas ? 'أقيس الصورة التالية…' : n >= NEED ? 'اكتمل العدد' : 'رشة ثانية تزيد الدقة';
+  const D = size(), u = M.uOf(D), mg = Math.max(1, Math.round(M.sdOf(n) * MG / M.um(G))), e = word(mg, G.u); const step = v => { show('#from', v); $('#arr').style.display = v ? '' : 'none'; }; step(false);
+  if (mode === 'mine') {
+    const x = usedX(), y = snap(G, unit([{x, D, n}]).dial(target())), d = Math.abs(y - x), read = G.f(clampX(G, M.u2x(G, u)));
+    $('#r1').textContent = d < 1 ? 'رقمك صحيح' : d < mg * .6 ? 'أنت قريب' : 'انقل القرص'; $('#rx').textContent = G.f(x); step(d >= 1); $('#tol').textContent = d < 1 ? 'ابقَ على' : d < mg * .6 ? 'أفضل تقدير' : 'غيّره إلى'; fit($('#ry'), G.f(d < 1 ? x : y));
+    $('#r2').textContent = (d < 1 ? '' : d < mg * .6 ? 'الفرق أصغر من هامش القياس، فذق الكوب قبل أن تغيّر. ' : `${y > x ? 'أخشن' : 'أنعم'} ${by(d, G.u)}. `) + `قرأنا الرشة ${read} على جدول ${G.n}، بهامش ${e}.`; $('#keep').textContent = 'اعتمد القياس';
+  } else { $('#r1').textContent = 'رقم هذه الطحنة على مطحنتك'; $('#tol').textContent = G.n; fit($('#ry'), G.f(clampX(G, unit().dial(u)))); $('#r2').textContent = `بهامش ${e}. تطابق المقاس يقرّبك من الطعم، ولا يضمنه إذا اختلف نوع الشفرات.`; $('#keep').textContent = 'اجعلها هدفي'; }
+}
+const paint = (c, v) => { c.width = v.width; c.height = v.height; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(v.data), v.width, v.height), 0, 0); };
+function tiles() {
+  const top = [...ph].reverse().find(p => p.use && p.r.preview) || [...ph].reverse().find(p => p.r && p.r.preview); if (!top) { blankPlate(); if (G3) G3.plate(null); } else if (top !== tiles.top) layGrounds(top.r.preview); else putPlate(); tiles.top = top;
+  $('#tiles').innerHTML = ph.length < 2 ? '' : ph.map((p, i) => `<div class="tile">${p.r && p.r.preview ? `<canvas data-i="${i}"></canvas>` : '<div class="no">!</div>'}<div>${p.use ? big(p.r.n) + ' حبيبة' : E(p.why)}${!p.use && p.r ? `<br><button class="lnk" data-u="${i}" style="padding:0">احتسبها رغم ذلك</button>` : ''}</div><button class="x" data-x="${i}" aria-label="احذف الصورة">×</button></div>`).join('');
+  document.querySelectorAll('#tiles canvas').forEach(c => paint(c, ph[c.dataset.i].r.preview));
+}
+let run = 0; const leave = () => { run++; ph = []; used = null; meas = false; open = true; tiles(); all(); scrollTo(0, 0); };
+async function addPhotos(files, demo) {
+  if (!files.length || meas || (!demo && !ph.some(p => p.use && !p.demo) && shut())) return; if (used == null) used = usedX(); const me = ++run; $('#mhome').textContent = ''; meas = true; if (!ph.length) scrollTo(0, 0); all(); if (G3) { const w = setInterval(() => meas && me === run ? G3 && G3.sweep() : clearInterval(w), 1500); setTimeout(() => meas && me === run && G3 && G3.sweep(), 500); }
+  for (const f of files) { const r = await measure('grains', f, {preview: true}); if (me !== run) return; ph.push(r.ok ? {r, demo, use: !r.flag, why: r.flag ? why(r.flag) : ''} : {r: null, use: false, why: why(r.code)}); if (r.ok && !r.flag && !demo) spend(); tiles(); res(); }
+  meas = false; res();
+}
+for (const [i, m] of [['#fgr', 'mine'], ['#fgr2', 'mine'], ['#fgr3'], ['#fgr4'], ['#fgr5', 'copy'], ['#fgr6', 'copy']]) on(i, 'change', e => { const f = [...e.target.files]; e.target.value = ''; if (m) mode = m; if (ph.some(p => p.demo) || !grains()) { if (ph.some(p => p.demo)) used = null; ph = []; tiles(); } addPhotos(f); });
+on('#demo', 'click', () => { ph = []; mode = S.main.g === 'df54' ? 'mine' : 'copy'; used = S.main.g === 'df54' ? 60 : null; addPhotos(['sample.jpg'], true); });
+on('#finer', 'click', () => { S.main.taste = Math.max(-8, S.main.taste - 1); save('main'); all(); }); on('#coarser', 'click', () => { S.main.taste = Math.min(8, S.main.taste + 1); save('main'); all(); });
+on('#mode', 'click', e => { if (e.target.dataset.m) { mode = e.target.dataset.m; res(); } });
+on('#tiles', 'click', e => { const d = e.target.dataset; if (d.x) ph.splice(+d.x, 1); else if (d.u) { ph[+d.u].use = true; if (!ph[+d.u].demo) spend(); } else return; if (!ph.length) return leave(); tiles(); res(); });
+on('#back', 'click', leave);
+on('#keep', 'click', () => {
+  if (!grains()) { const p = ph[ph.length - 1]; if (p && p.r) { p.use = true; if (!p.demo) spend(); tiles(); res(); } return; }
+  const D = size(), n = grains(), m = mode; if (m === 'mine') { const c = S.main.cal[S.main.g] = S.main.cal[S.main.g] || []; c.push({x: usedX(), D: +D.toFixed(4), n, t: Date.now()}); if (c.length > 24) c.shift(); } else { S.main.tgt = {u: M.uOf(D), n: 'الطحنة التي أعجبتك'}; S.main.taste = 0; }
+  save('main'); leave(); $('#mhome').textContent = m === 'mine' ? 'تم. القرص الآن معايَر على مطحنتك.' : 'تم. القرص الآن على رقمها في مطحنتك.';
+});
+/* ---------- beans ---------- */
+const ME = Math.random().toString(36).slice(2), CL = {light: 'فاتح', medium: 'متوسط', dark: 'غامق'}, CF = {light: 'فاتحة', medium: 'متوسطة', dark: 'غامقة'}; let open = false, scan = null, act = 0, demoN = 0, fresh = false;
+const bigOn = () => document.documentElement.classList.contains('show'), hp = () => { $('#hp').textContent = !bigOn() ? locked() ? `خلصت محاولتك المجانية لهذا الشهر. اشترك بـ${FEE} ريال في الشهر وصوّر بلا حد.` : 'انثر حبات متفرقة على ورقة بيضاء وصوّرها من الأعلى.' + (stacked.matches ? vip() ? '' : ' لك محاولة مجانية هذا الشهر.' : ' نقرأ التحميص، ثم نعطيك الرقم على مطحنتك.') : sync === 'on' ? 'صوّر حبات البن من جوالك، والنتيجة تظهر هنا.' : 'افتح بنوجرام على جوالك بنفس الحساب، ثم صوّر حبات البن.'; };
+function thumb(im, max, q) { const a = document.createElement('canvas'); a.width = im.width; a.height = im.height; a.getContext('2d').putImageData(im, 0, 0); const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k | 0; c.height = im.height * k | 0; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(a, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q); }
+function cancel() { act++; scan = null; playing = false; clearTimeout(tourT); $('#ex').hidden = true; }
+function toHome() { cancel(); open = false; run++; ph = []; meas = false; used = null; tiles(); all(); scrollTo(0, 0); }
+let RW, rseq = 0; const rwait = new Map();                               // the roast reader works off the main thread, so the scene keeps moving
+function readRoast(im) {
+  if (RW === undefined) try { RW = new Worker('roast.js'); RW.onmessage = e => { const f = rwait.get(e.data.id); rwait.delete(e.data.id); f && f(e.data.r); }; RW.onerror = () => { RW = null; for (const f of rwait.values()) f(null); rwait.clear(); }; } catch { RW = null; }
+  if (!RW) return Promise.resolve(Roast.photo(im)); return new Promise(y => { const id = ++rseq; rwait.set(id, y); RW.postMessage({id, img: {data: im.data, width: im.width, height: im.height}}); setTimeout(() => { if (rwait.delete(id)) y(null); }, 12000); }).then(r => r || Roast.photo(im));
+}
+async function readBeans(src, tag) {
+  if (scan || (!tag && shut())) return; snd.wake(); const m = $('#mbean'), me = ++act; m.className = 'msg'; m.textContent = ''; run++; ph = []; meas = false; scan = {}; tiles(); $('#sh').textContent = 'نقرأ حباتك'; $('#sp').textContent = 'ثوانٍ قليلة.'; all(); scrollTo(0, 0); await nap(30);
+  let im, r; try { im = await pixels(src, 1500); r = await readRoast(im); } catch { r = {ok: false, code: 'error'}; } if (me !== act) return;
+  if (!r.ok || r.cls === 'green') { cancel(); open = false; all(); m.className = 'msg bad'; m.textContent = why(r.ok ? 'green' : r.code); return; }
+  const d = {cls: r.cls, n: r.n, k: r.beans.filter(b => b.cls === r.cls).length, sure: +Math.max(...r.p).toFixed(2), rgb: r.rgb.map(v => +v.toFixed(4)), beans: r.beans.slice(0, 60).map(b => ({x: +b.x.toFixed(4), y: +b.y.toFixed(4), w: +b.w.toFixed(4), h: +b.h.toFixed(4), c: b.cls})), demo: !!tag};
+  liveQ = {...d, t: Date.now(), by: ME, ar: +(im.width / im.height).toFixed(4), img: thumb(im, 640, .68)}; sendLive();
+  present({...d, url: thumb(im, 1100, .88), ar: im.width / im.height}, me);
+}
+const said = d => `${word(d.n, 'حبة')}${d.n > 1 ? `، ${d.k === d.n ? 'كلها' : d.k + ' منها'} ${CF[d.cls]}` : ''}.${d.demo ? ' هذه صورة مثال مصنوعة بالـ3D.' : ''}`;
+async function present(d, me) {                                          // the counted beans appear on the plate, then go through the burr
+  scan = d; open = false; $('#sh').textContent = 'نقرأ حباتك'; $('#sp').textContent = d.remote ? 'وصلت الصورة من جوالك.' : 'ثوانٍ قليلة.'; all(); scrollTo(0, 0); const t = performance.now(); let lay = null; try { lay = await layBeans(d); } catch {} if (me !== act) return; if (G3) await nap(Math.max(0, 750 - (performance.now() - t))); if (me !== act) return;
+  if (lay) { lay(0); if (G3) G3.sweep(); await nap(800); const n = d.beans.length, gap = Math.min(70, 950 / n); for (let i = 1; i <= n; i++) { if (me !== act) return; lay(i); await nap(gap); } } await nap(250); if (me !== act) return;
+  S.main.roast = d.cls; S.main.tgt = null; S.main.bean = {cls: d.cls, n: d.n, k: d.k, sure: d.sure, rgb: d.rgb, t: Date.now()}; used = null; if (!d.demo && (!d.remote || guest)) spend(); if (d.remote) local(); else save('main');
+  $('#sh').textContent = 'تحميص ' + CL[d.cls]; $('#sp').textContent = said(d); if (G3) G3.roast(d.cls, d.rgb); await nap(G3 ? 1500 : 1100); if (me !== act) return; await mill(me);
+}
+async function mill(me) {                                                // beans into the burr, number out
+  await fonts; if (me !== act) return; const G = g(), x = unit().dial(target()), n = G.f(clampX(G, x));
+  if (G3) { collar(G, G.lo, true); playing = true; await Promise.race([G3.grind(n, {size: coarse(target()), cue: c => { if (me !== act) return; if (c === 'run') snd.grind(1.9); else { collar(G, x); snd.clicks(14); } }}), nap(11000), down()]); if (me !== act) return; playing = false; }
+  scan = null; open = fresh = true; all(); if (S.main.bean && S.main.bean.sure < .62) $('#roast').hidden = false;
+}
+for (const i of ['#fbean', '#fbean2', '#fbean3']) on(i, 'change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) readBeans(f); });
+on('#demoB', 'click', () => readBeans(`beans_${['medium', 'light', 'dark'][demoN++ % 3]}.jpg`, 1));
+on('#again0', 'click', () => { if (scan) return; snd.wake(); cancel(); const me = act, b = S.main.bean; scan = b || {}; $('#sh').textContent = S.main.tgt ? 'الطحنة التي أعجبتك' : 'تحميص ' + CL[S.main.roast]; $('#sp').textContent = b && b.n && !S.main.tgt ? said(b) : ''; playing = !!G3; all(); mill(me); });
+on('#fix', 'click', () => { $('#roast').hidden = !$('#roast').hidden; });
+on('#roast', 'click', e => { const r = e.target.dataset.r; if (!r) return; S.main.roast = r; S.main.tgt = null; if (S.main.bean && S.main.bean.cls !== r) S.main.bean = {...S.main.bean, cls: r, n: 0, rgb: null, sure: 1}; if (!ph.length) used = null; save('main'); if (G3) G3.roast(r); all(); });
+on('#home', 'click', () => toHome());
+/* the phone is the camera, this screen is the show */
+let liveAt = 0, liveOn = false, liveQ = null, hold = false; const sendLive = () => { if (!col || !liveQ) return; const x = liveQ; liveQ = null; col.doc('live').set(x).catch(() => {}); };
+function onLive(x, sure) {
+  if (sure) sendLive(); if (!liveOn) { if (sure) { liveOn = true; liveAt = x ? x.t : 0; } return; } if (!x || x.t === liveAt) return; liveAt = x.t; if (x.by === ME || document.hidden || !CL[x.cls] || !/^data:image\/jpeg;base64,[\w+/=]+$/.test(x.img || '') || !Array.isArray(x.beans) || !x.beans.length) return;
+  if (!bigOn() && (tab() !== 'v60' || scan || meas || ph.length)) return; const num = v => Math.max(0, Math.min(1, +v || 0)); cancel(); ph = []; meas = false; run++; tiles(); if (guest && !x.demo && shut()) return; if (tab() !== 'v60') { hold = true; location.hash = '#v60'; }
+  present({cls: x.cls, n: +x.n || 1, k: +x.k || 1, sure: num(x.sure), rgb: (x.rgb || []).map(num).slice(0, 3), beans: x.beans.slice(0, 60).map(b => ({x: num(b.x), y: num(b.y), w: Math.max(.004, num(b.w)), h: Math.max(.004, num(b.h)), c: String(b.c)})), url: x.img, ar: Math.max(.4, Math.min(2.6, +x.ar || 1.33)), demo: !!x.demo, remote: true}, ++act);
+}
+const showMode = on => { document.documentElement.classList.toggle('show', on); $('#stop').hidden = !on; hp(); if (G3) G3.resize(); wakeUp(); };
+let wakeT = 0; const wakeUp = () => { if (!bigOn()) return; document.documentElement.classList.add('wake'); clearTimeout(wakeT); wakeT = setTimeout(() => document.documentElement.classList.remove('wake'), 2600); }; addEventListener('pointermove', wakeUp, {passive: true}); addEventListener('pointerdown', wakeUp, {passive: true});
+on('#full', 'click', async () => { snd.wake(); if (tab() !== 'v60') { hold = true; location.hash = '#v60'; } showMode(true); toHome(); try { await document.documentElement.requestFullscreen(); } catch {} });
+const endShow = () => { if (!bigOn()) return; showMode(false); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (!scan) cancel(); all(); }; on('#stop', 'click', endShow); document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) endShow(); }); addEventListener('keydown', e => { if (e.key === 'Escape') endShow(); });
+/* show screen at rest: the scene plays by itself, one roast after another */
+let tourT = 0, tourN = 0; const rest = () => { clearTimeout(tourT); if (bigOn() && G3 && !playing) tourT = setTimeout(tour, tourN ? 7000 : 5000); };
+async function tour() {
+  if (!bigOn() || view() !== 'home' || !G3 || document.hidden || scan) return rest(); const me = ++act, c = ['medium', 'dark', 'light'][tourN++ % 3], G = g(), u = M.ROAST[c].u, x = unit().dial(u), n = G.f(clampX(G, x)); await fonts; if (me !== act) return; playing = true; G3.roast(c); collar(G, G.lo, true); await nap(900); if (me !== act) return;
+  $('#ex').textContent = `مثال: حبات تحميصها ${CL[c]}، على ${G.n}.`; $('#ex').hidden = false; await Promise.race([G3.grind(n, {size: coarse(u), cue: q => { if (me === act && q === 'face') collar(G, x); }}), nap(11000), down()]); if (me !== act) return; await nap(6000); if (me !== act) return; playing = false; $('#ex').hidden = true; if (G3) G3.idle(); rest();
+}
+const take = f => { if (!f || !/^image\//.test(f.type)) return; const v = view(); if (v === 'home') readBeans(f); else if (v === 'v60') { mode = 'mine'; addPhotos([f]); } else if (v === 'shot' && !meas) addPhotos([f]); };
+addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); take(e.dataTransfer && e.dataTransfer.files[0]); }); addEventListener('paste', e => take([...(e.clipboardData ? e.clipboardData.files : [])][0]));
+if (matchMedia('(pointer:fine)').matches) { $('#pickb').hidden = $('#pickg').hidden = true; $('#drop').hidden = false; }
+/* look around */
+{ let d = null; const end = () => { if (d && G3) G3.drag(0, 0, false); d = null; }; $('#spot').addEventListener('pointerdown', e => { d = {x: e.clientX, y: e.clientY}; }); addEventListener('pointermove', e => { if (!G3) return; if (e.pointerType === 'mouse') G3.pointer(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2, true); if (d) { G3.drag(-(e.clientX - d.x) / innerHeight * 3, (e.clientY - d.y) / innerHeight * 2, true); d.x = e.clientX; d.y = e.clientY; } }, {passive: true}); addEventListener('pointerup', end); addEventListener('pointercancel', end); document.documentElement.addEventListener('mouseleave', () => G3 && G3.pointer(0, 0, false)); }
+addEventListener('scroll', () => { document.documentElement.classList.toggle('scr', scrollY > 24); drift(); }, {passive: true});
+/* ---------- espresso ---------- */
+const live = () => Object.entries(S.cof).filter(([, c]) => !c.del && c.g === S.main.ge).sort((a, b) => a[1].made - b[1].made);
+const opt = c => ({um: M.umE(ge()), T: c.T, Y: c.Y, st: ge().st, x0: c.x0, s0: c.s0});
+const prior = () => { const p = live().map(([, c]) => M.coach(c.shots, opt(c))).filter(a => a.n > 1); return p.length ? {x0: p.reduce((s, a) => s + a.ideal, 0) / p.length, s0: 16 / M.umE(ge()), mem: 1} : {x0: ge().esp, s0: 40 / M.umE(ge()), mem: 0}; };
+function advice() { const c = cof(); if (c && !c.del && c.g === S.main.ge) { const a = M.coach(c.shots, opt(c)); if (a.v === 'start') { a.x = snap(ge(), c.x0); a.mem = c.mem; } return a; } const p = prior(); return {v: 'start', x: snap(ge(), p.x0), mem: p.mem}; }
+function newCof(name, o) { const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), p = prior(), last = cof(), root = name.replace(/ \d+$/, ''), k = live().filter(([, c]) => c.name.replace(/ \d+$/, '') === root).length; S.cof[id] = {name: k ? `${root} ${k + 1}` : name, g: S.main.ge, T: last ? last.T : 28, Y: last ? last.Y : 36, ...p, shots: [], made: Date.now(), ...o}; S.main.cur = id; save(id); return id; }
+const RC = 934.9, arc = (a, b) => { const p = t => (170 + 148.8 * Math.sin(t * 2 * Math.PI)).toFixed(1) + ' ' + (170 - 148.8 * Math.cos(t * 2 * Math.PI)).toFixed(1); return `M${p(a)}A148.8 148.8 0 0 1 ${p(b)}`; };
+const span = () => { const c = cof(); return Math.max(60, ((c && c.T) || 28) * 2); };
+let clk = {f: 0, a: .4, b: .55};
+function clock(t, label) { const c = cof(), T = (c && c.T) || 28; clk = {f: Math.min(.998, t / span()), a: T * .86 / span(), b: T * 1.16 / span()}; if (G3 && view() === 'espresso') G3.timer(clk); $('#tmv').textContent = t.toFixed(1); $('#tml').textContent = label; $('#tarc').setAttribute('stroke-dasharray', `${Math.max(.1, Math.min(RC, t / span() * RC))} 1000`); $('#tarc').style.visibility = t > 0 ? '' : 'hidden'; }
+function verdict() {
+  const G = ge(), c = cof(), a = advice(), T = (c || {}).T || 28, Y = (c || {}).Y || 36, put = (h, p) => { $('#eh').textContent = h; $('#ep').textContent = p; fit($('#en'), G.f(a.x)); };
+  if (a.v === 'start') return put('ابدأ من هذا الرقم', c && c.shots.length ? `وزن الشوت بعيد عن الهدف فلم نحتسبه. أعده وأوقفه عند ${nf(Y, 1)} غرام.` : a.mem === 2 ? 'من رقم الكيس السابق. سجّل أول شوت.' : a.mem ? 'من رقم محاصيلك السابقة. سجّل أول شوت.' : 'نقطة بداية عامة. سجّل أول شوت ونضبطها عليه.');
+  let h = c.shots.filter(s => s.y > Y * .75 && s.y < Y * 1.35 && s.t > 5 && Math.abs(s.x - a.at) < .01); if (a.odd && h.length > 1) h = h.slice(0, -1); const z = h.map(s => M.fixT(s, Y)).sort((p, q) => p - q), k = z.length >> 1; let m = z.length % 2 ? z[k] : (z[k - 1] + z[k]) / 2; if (a.v === 'move' && Math.sign(m - T) !== a.dir) m = a.mean;
+  put({move: 'انقل المطحنة', keep: 'لا تلمس المطحنة', repeat: 'أعد الشوت كما هو'}[a.v], a.v === 'move' ? `${a.n === 1 ? 'الشوت' : h.length === 1 ? 'آخر شوت' : 'شوتاتك على ' + G.f(a.at)} ${a.dir > 0 ? 'أبطأ' : 'أسرع'} من الهدف: ${nf(m)} ثانية بدل ${nf(T)}. ${a.dir > 0 ? 'أخشن' : 'أنعم'} ${by(Math.abs(a.x - a.at), G.u)}.` : a.odd ? 'الشوت الأخير شاذ عن البقية. راجع التوزيع والكبس قبل أن تغيّر الرقم.' : a.v === 'keep' ? `معدلك هنا نحو ${nf(m)} ثانية والهدف ${nf(T)}. أي فرق الآن سببه تحضير القرص.` : 'الفرق أصغر من تذبذب الشوت الواحد. كرّره قبل أي تغيير.');
+}
+function esp() {
+  const L = live(); if (!L.some(([id]) => id === S.main.cur)) S.main.cur = L.length ? L[L.length - 1][0] : '';
+  $('#cofs').innerHTML = L.map(([id, c]) => `<button type="button" data-c="${id}" aria-pressed="${id === S.main.cur}">${E(c.name)}</button>`).join('') + '<button type="button" data-add="1">+ محصول</button>';
+  const c = cof(), T = c ? c.T : 28, Y = c ? c.Y : 36, n = c ? c.shots.length : 0, sp = span(); $('#goal').textContent = `${c ? c.name + '. ' : ''}الهدف ${nf(Y, 1)} غرام في الكوب خلال ${nf(T, 1)} ثانية.`; if (document.activeElement !== $('#rT')) $('#rT').value = nf(T, 1); if (document.activeElement !== $('#rY')) $('#rY').value = nf(Y, 1);
+  $('#tband').setAttribute('d', arc(T * .86 / sp, T * 1.16 / sp)); if (!t0) { const e = M.num($('#et').value), v = e > 0 ? e : n ? c.shots[n - 1].t : 0; clock(v, e > 0 ? 'اكتب الوزن وسجّل' : n ? 'اضغط لبدء شوت جديد' : 'اضغط مع تشغيل المضخة'); }
+  if (!$('#ey').value) $('#ey').placeholder = nf(Y, 1); $('#addf').hidden = L.length > 0 && !$('#addf').dataset.o; $('#last4').hidden = !n; $('#four').innerHTML = n ? c.shots.slice(-4).reverse().map(s => { const t = M.fixT(s, c.Y), far = s.y < c.Y * .75 || s.y > c.Y * 1.35; return `<div${!far && t >= T * .86 && t <= T * 1.16 ? ' class="ok"' : ''}><b>${nf(s.t)} ث</b>على ${E(ge().f(s.x))}</div>`; }).join('') : '';
+  $('#histh').textContent = n ? 'كل الشوتات' : 'كيف نقرر؟'; $('#histp').textContent = n ? 'المنطقة المظللة هي الهدف، والرقم تحت كل نقطة هو رقم المطحنة. الوقت هنا مصحّح على وزن الكوب المطلوب.' : 'علامة واحدة على المطحنة تغيّر الشوت نحو 3 ثوانٍ، لكن الشوت نفسه يتذبذب نحو 5. لهذا لا نغيّر الرقم من شوت واحد قريب.'; $('#plot').hidden = !n; $('#bagrow').hidden = !n;
+  $('#log').innerHTML = c ? c.shots.map((s, i) => `<li><b class="n">${E(ge().f(s.x))}</b><span><span class="n">${nf(s.t, 1)}</span> ث، <span class="n">${nf(s.y, 1)}</span> غ${s.y < c.Y * .75 || s.y > c.Y * 1.35 ? ' (وزن بعيد، لا يُحتسب)' : ''}</span><span class="sp"></span><button data-d="${i}" aria-label="احذف الشوت">×</button></li>`).reverse().join('') : '';
+  showE(); plot(); verdict();
+}
+function plot() {
+  const c = cof(), el = $('#plot svg'); if (!c || !c.shots.length || $('#plot').hidden) return;
+  const w = el.clientWidth || 340, h = 220, s = c.shots.slice(w < 560 ? -8 : -12), t = s.map(q => M.fixT(q, c.Y)), n = s.length, lo = Math.min(c.T * .72, ...t) - 3, hi = Math.max(c.T * 1.24, ...t) + 5, y = v => 8 + (hi - v) / (hi - lo) * (h - 46), st = Math.min(72, (w - 132) / Math.max(1, n - 1)), x = i => w - 28 - i * st, a = y(c.T * 1.16), b = y(c.T * .86);
+  el.innerHTML = `<rect width="${w}" y="${a}" height="${b - a}" rx="12" fill="var(--soft)"/><line x2="${w}" y1="${y(c.T)}" y2="${y(c.T)}" stroke="var(--mut)" stroke-width="1.5"/><text x="8" y="${y(c.T) - 7}" direction="rtl" text-anchor="end">الهدف ${nf(c.T)} ث</text>` + (n > 1 ? `<path d="M${s.map((_, i) => x(i) + ' ' + y(t[i])).join('L')}" fill="none" stroke="var(--line)" stroke-width="2"/>` : '') + s.map((q, i) => `<circle cx="${x(i)}" cy="${y(t[i])}" r="${i === n - 1 ? 8 : 6}" fill="${i === n - 1 ? 'var(--red)' : 'var(--ink)'}" stroke="var(--bg)" stroke-width="2"/><text class="dk" x="${x(i)}" y="${h - 8}" text-anchor="middle">${E(ge().f(q.x))}</text><rect data-p="${i}" x="${x(i) - 22}" y="0" width="44" height="${h}" fill="transparent"/>`).join('') + `<text class="dk" x="${x(n - 1)}" y="${y(t[n - 1]) + (t[n - 1] < c.T ? 25 : -14)}" direction="rtl" text-anchor="middle">${nf(t[n - 1])} ث</text>`;
+  el.onpointermove = el.onpointerdown = e => { const i = e.target.dataset.p; let T = $('.tip'); if (i == null) { T && T.remove(); return; } if (!T) { T = document.createElement('div'); T.className = 'tip'; $('#plot').append(T); } const q = s[i]; T.textContent = `${nf(q.t, 1)} ث، ${nf(q.y, 1)} غ، على ${ge().f(q.x)}`; T.style.left = Math.max(80, Math.min(w - 80, x(+i))) + 'px'; T.style.top = Math.max(44, y(t[i])) + 'px'; }; el.onpointerleave = () => { const T = $('.tip'); T && T.remove(); };
+}
+on('#cofs', 'click', e => { const d = e.target.dataset; if (d.c) { S.main.cur = d.c; eX = null; local(); esp(); } else if (d.add) { $('#addf').dataset.o = 1; $('#addf').hidden = false; $('#cname').focus(); } });
+on('#addf', 'submit', e => { e.preventDefault(); const v = $('#cname').value.trim(); if (!v) return $('#cname').focus(); $('#cname').value = ''; delete $('#addf').dataset.o; eX = null; const same = live().filter(([, c]) => c.name.replace(/ \d+$/, '') === v).pop(), a = same && M.coach(same[1].shots, opt(same[1])); newCof(v, a && a.n > 1 ? {x0: a.ideal, s0: 10 / M.umE(ge()), mem: 2} : {}); $('#cname').blur(); esp(); });
+let t0 = 0, tick = 0;
+on('#tm', 'click', () => {
+  if (!t0) { snd.wake(); t0 = performance.now(); clock(.01, 'أوقفه عند الوزن المطلوب'); tick = setInterval(() => clock((performance.now() - t0) / 1000, 'أوقفه عند الوزن المطلوب'), 100); return; }
+  const s = (performance.now() - t0) / 1000; clearInterval(tick); t0 = 0; $('#et').value = s.toFixed(1); clock(s, 'اكتب الوزن وسجّل'); $('#ey').focus({preventScroll: true}); if (stacked.matches) $('#form').scrollIntoView({block: 'center', behavior: 'smooth'});
+});
+on('#et', 'change', () => { const v = M.num($('#et').value); if (!t0 && v > 0) clock(v, 'اكتب الوزن وسجّل'); });
+on('#esave', 'click', () => {
+  if (shut()) return; const t = M.num($('#et').value), y = $('#ey').value.trim() ? M.num($('#ey').value) : (cof() ? cof().Y : 36), m = $('#emsg'); if (!(t > 3 && t < 180)) { m.textContent = 'اكتب وقت الشوت بالثواني، بين 3 و180.'; return $('#et').focus(); } if (!(y > 5 && y < 120)) { m.textContent = 'اكتب وزن القهوة في الكوب بالغرام.'; return $('#ey').focus(); } m.textContent = '';
+  const x = snap(ge(), eX == null ? advice().x : eX); if (!cof() || cof().del || cof().g !== S.main.ge) newCof($('#cname').value.trim() || 'محصولي'); const c = cof(); c.shots.push({x, t: +t.toFixed(1), y: +y.toFixed(1), at: Date.now()}); if (c.shots.length > 80) c.shots.shift(); spend(); save(S.main.cur); $('#et').value = ''; $('#ey').value = ''; eX = null; snd.clicks(4); if (document.activeElement) document.activeElement.blur(); esp(); scrollTo({top: 0, behavior: 'smooth'});
+});
+on('#log', 'click', e => { const i = e.target.dataset.d; if (i != null) { const c = cof(); c.gone = [...(c.gone || []), ...c.shots.splice(+i, 1).map(s => s.at)]; save(S.main.cur); eX = null; esp(); } });
+for (const [s, k, a, b] of [['#rT', 'T', 10, 90], ['#rY', 'Y', 10, 100]]) on(s, 'change', () => { const v = M.num($(s).value); if (!cof()) newCof('محصولي'); if (v >= a && v <= b) { cof()[k] = v; save(S.main.cur); } esp(); });
+on('#bag', 'click', () => { const c = cof(), a = M.coach(c.shots, opt(c)); newCof(c.name, {x0: a.ideal == null ? c.x0 : a.ideal, s0: 10 / M.umE(ge()), mem: 2, T: c.T, Y: c.Y}); eX = null; esp(); scrollTo({top: 0, behavior: 'smooth'}); });
+let arm = 0; on('#delc', 'click', e => { if (Date.now() - arm > 4000) { arm = Date.now(); e.target.textContent = 'اضغط مرة أخرى للحذف'; setTimeout(() => e.target.textContent = 'احذف المحصول', 4000); return; } arm = 0; const id = S.main.cur; S.cof[id] = {del: 1, g: S.cof[id].g, shots: [], made: 0}; save(id); e.target.textContent = 'احذف المحصول'; eX = null; esp(); });
+/* ---------- grinder page ---------- */
+function mine() {
+  const o = (f, v) => [...M.GR.filter(f), {id: 'other', n: 'مطحنة أخرى'}].map(x => `<option value="${x.id}"${x.id === v ? ' selected' : ''}>${x.n}</option>`).join(''); $('#sg').innerHTML = o(() => 1, S.main.g); $('#sge').innerHTML = o(x => x.esp, S.main.ge); if (!ge().esp) $('#sge').insertAdjacentHTML('afterbegin', '<option selected disabled>اختر</option>');
+  $('#oth').hidden = S.main.g !== 'other' && S.main.ge !== 'other'; for (const [i, k] of [['#on', 'name'], ['#ou', 'usual'], ['#om', 'um']]) if (document.activeElement !== $(i)) $(i).value = S.main.other[k];
+  const G = g(), c = S.main.cal[S.main.g] || [], U = unit(), u = target(), a = clampX(G, M.u2x(G, u)), b = clampX(G, U.dial(u)), r = Math.round(Math.abs(U.shift));
+  $('#calh').textContent = !c.length ? 'لم تُعايَر بعد' : r < 1 ? 'مطابقة للجدول تقريبًا' : `منزاحة ${word(r, G.u)} عن الجدول`;
+  $('#calp').textContent = !c.length ? `صوّر رشتين من ${G.n} على رقمين متباعدين، مثل ${G.f(snap(G, M.u2x(G, 480)))} و${G.f(snap(G, M.u2x(G, 680)))}، ونضبط كل الأرقام عليها.` : `${c.length === 1 ? 'قسنا رشة واحدة' : c.length === 2 ? 'قسنا رشتين' : `قسنا ${c.length} ${c.length < 11 ? 'رشات' : 'رشة'}`}، والبرنامج يعوّض الفرق في كل رقم.`;
+  $('#rule').style.display = c.length && r >= 1 ? 'block' : 'none'; if (c.length && r >= 1) {
+    const s = Math.max(1, Math.ceil(Math.abs(b - a) / 8)), k = 17.5 / s, X = v => 175 + (v - (a + b) / 2) * k, xa = X(a), xb = X(b), q = Math.sign(xb - xa), gap = Math.max(0, 74 - Math.abs(xb - xa)) / 2, txt = (x, y, t, w) => `<text x="${x}" y="${y}" text-anchor="middle" fill="${w === 600 ? '#f4f4f2' : '#a6a6a3'}" font-family='${FONT}' font-size="13.5" font-weight="${w === 600 ? 400 : 300}" direction="rtl">${E(t)}</text>`;
+    $('#rule').innerHTML = `<path d="M0 46h350" stroke="#ffffff40" stroke-width="1"/><path d="${Array.from({length: 19}, (_, i) => `M${(xa % 17.5) + i * 17.5} 38v16`).join('')}" stroke="#ffffff66" stroke-width="1"/>${Math.abs(xb - xa) > 26 ? `<path d="M${xa + q * 8} 46H${xb - q * 10}m${-q * 8} -8l${q * 8} 8l${-q * 8} 8" fill="none" stroke="#e8283f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` : ''}<path d="M${xa} 24v44" stroke="#f4f4f2" stroke-width="1.6"/><path d="M${xb} 24v44" stroke="#e8283f" stroke-width="2.4"/>${txt(xa - q * gap, 88, 'الجدول ' + G.f(a), 400)}${txt(xb + q * gap, 88, 'عندك ' + G.f(b), 600)}<text x="0" y="22" fill="#a6a6a3" font-size="13.5" font-weight="300" font-family='${FONT}'>أنعم</text><text x="350" y="22" text-anchor="end" fill="#a6a6a3" font-size="13.5" font-weight="300" font-family='${FONT}'>أخشن</text>`; }
+  $('#calbox').hidden = !c.length; $('#call').innerHTML = c.map((q, i) => `<li><b class="n">${E(G.f(q.x))}</b><span>قرأناها <span class="n">${E(G.f(clampX(G, M.u2x(G, M.uOf(q.D)))))}</span> على الجدول، من ${big(q.n)} حبيبة</span><span class="sp"></span><button data-k="${i}" aria-label="احذف القياس">×</button></li>`).reverse().join(''); showL(); synText();
+}
+/* print file: A4 landscape, the card twice at its true size */
+let dls = null, pdf = null;
+async function cardPdf() {
+  const i = new Image; i.src = 'card.png'; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0);
+  const jpg = new Uint8Array(await (await new Promise(y => c.toBlob(y, 'image/jpeg', .95))).arrayBuffer()), mm = 72 / 25.4, W = 148 * mm, H = 210 * mm, at = l => `q ${W.toFixed(4)} 0 0 ${H.toFixed(4)} ${(l * mm).toFixed(4)} 0 cm /I Do Q\n`, s = at(.25) + at(148.75) + `q .5 G .4 w [4 4] 0 d ${(148.5 * mm).toFixed(3)} 0 m ${(148.5 * mm).toFixed(3)} ${H.toFixed(3)} l S Q\n`;
+  const T = new TextEncoder, out = [], ofs = []; let len = 0; const add = v => { const b = typeof v === 'string' ? T.encode(v) : v; out.push(b); len += b.length; }, obj = (n, ...p) => { ofs[n] = len; add(`${n} 0 obj\n`); p.forEach(add); add('\nendobj\n'); };
+  add('%PDF-1.4\n'); obj(1, '<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>'); obj(2, '<</Type/Pages/Kids[3 0 R]/Count 1>>'); obj(3, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${(297 * mm).toFixed(3)} ${H.toFixed(3)}]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>`); obj(4, `<</Length ${s.length}>>\nstream\n`, s, 'endstream');
+  obj(5, `<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`, jpg, '\nendstream'); const xr = len; add(`xref\n0 6\n0000000000 65535 f \n${[1, 2, 3, 4, 5].map(n => String(ofs[n]).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`); return new Blob(out, {type: 'application/pdf'});
+}
+(async () => { try { dls = window.claude && claude.use ? await claude.use('downloads') : null; } catch {} if (dls) { $('#dl').hidden = false; $('#nodl').hidden = true; if (view() === 'grinder') pdf = pdf || cardPdf(); } })();
+on('#dl', 'click', async () => { const m = $('#mdl'); m.className = 'msg'; m.textContent = ''; try { await dls.save({filename: 'bnogram_card.pdf', data: await (pdf = pdf || cardPdf())}); m.textContent = 'نزلت البطاقة. اطبعها على A4 بالعرض، ثم قصّها من المنتصف.'; } catch (e) { const c = e && e.code; if (c === 'declined') return; pdf = null; m.className = 'msg bad'; m.textContent = c === 'rate_limited' ? 'انتظر لحظة ثم أعد المحاولة.' : 'تعذّر التنزيل هنا. اضغط مطوّلًا على صورة البطاقة واحفظها.'; } });
+on('#sg', 'change', e => { S.main.g = e.target.value; used = null; ph = []; save('main'); all(); }); on('#sge', 'change', e => { S.main.ge = e.target.value; eX = null; save('main'); all(); });
+for (const [i, k] of [['#on', 'name'], ['#ou', 'usual'], ['#om', 'um']]) on(i, 'change', e => { const v = k === 'name' ? e.target.value.trim() : M.num(e.target.value); if (k === 'name' || (v > 0 && v < 500)) S.main.other = {...S.main.other, [k]: v}; D0 = ''; save('main'); all(); });
+on('#call', 'click', e => { const i = e.target.dataset.k; if (i != null) { S.main.cal[S.main.g].splice(+i, 1); save('main'); mine(); } });
+on('#cpy', 'click', async () => { const m = $('#mdata'); try { await navigator.clipboard.writeText(JSON.stringify(S)); m.textContent = 'نُسخت. الصقها في ملاحظة عندك.'; } catch { m.textContent = 'المتصفح منع النسخ.'; } });
+on('#rst', 'click', () => {
+  const m = $('#mdata'), num = (o, ...k) => o && k.every(i => Number.isFinite(o[i])); let o; try { o = JSON.parse($('#rtx').value); } catch {} if (!o || !o.main || !o.cof) { m.className = 'msg bad'; m.textContent = 'النص غير مكتمل. الصق النسخة كاملة كما نسختها.'; return; }
+  const cal = {}; for (const x of [...M.GR.map(q => q.id), 'other']) if (Array.isArray((o.main.cal || {})[x])) cal[x] = o.main.cal[x].filter(q => num(q, 'x', 'D', 'n')); const w = o.main, t = w.other || {};
+  S.main = {...S.main, g: G(w.g).id, ge: G(w.ge).id, roast: M.ROAST[w.roast] ? w.roast : 'medium', taste: Math.max(-8, Math.min(8, Math.round(+w.taste) || 0)), tgt: num(w.tgt, 'u') ? {u: w.tgt.u, n: 'الطحنة التي أعجبتك'} : null, line: w.line >= 50 && w.line <= 120 ? w.line : 80, other: num(t, 'usual', 'um') && t.usual > 0 && t.um > 0 ? {name: String(t.name || '').slice(0, 30), usual: t.usual, um: t.um} : S.main.other, cal}; save('main'); let n = 0;
+  for (const [k, c] of Object.entries(o.cof)) if (/^[a-z0-9]{6,24}$/.test(k) && num(c, 'T', 'Y', 'x0', 's0') && Array.isArray(c.shots)) { const v = {...c, name: String(c.name || 'محصول').slice(0, 44), shots: c.shots.filter(q => num(q, 'x', 't', 'y', 'at') && q.t > 0 && q.y > 0), gone: Array.isArray(c.gone) ? c.gone : []}; delete v.del; S.cof[k] = S.cof[k] && !S.cof[k].del ? join(S.cof[k], v) : v; save(k); n++; }
+  ph = []; used = eX = null; D0 = ''; $('#rtx').value = ''; m.className = 'msg'; m.textContent = !n ? 'رجعت المعايرة.' : `رجعت المعايرة و${n === 1 ? 'محصول واحد' : n === 2 ? 'محصولان' : n + (n > 2 && n < 11 ? ' محاصيل' : ' محصول')}.`; all();
+});
+let arm2 = 0; on('#wipe', 'click', e => { if (Date.now() - arm2 > 4000) { arm2 = Date.now(); e.target.textContent = 'اضغط مرة أخرى للمسح'; setTimeout(() => e.target.textContent = 'امسح كل شيء', 4000); return; } arm2 = 0; const ids = Object.keys(S.cof), u = S.main.upd, f = S.main.free; S = blank(); S.main.upd = u; S.main.free = f; for (const id of ids) { S.cof[id] = {del: 1, g: '', shots: [], made: 0}; save(id); } save('main'); if (col) col.doc('live').set({t: 0, by: ME}).catch(() => {}); open = false; scan = null; ph = []; used = eX = null; e.target.textContent = 'امسح كل شيء'; $('#mdata').textContent = 'مُسحت البيانات.'; all(); });
+$('#cardsvg').innerHTML = Array.from({length: 170}, (_, i) => { const a = i * 2.39996, q = 4.9 * Math.sqrt(i) * (1 + .18 * Math.sin(i * 7.3)), z = .45 + Math.abs(Math.sin(i * 12.9)), x = 74 + q * Math.cos(a) * .8, y = 106 + q * Math.sin(a) * .96; return `<ellipse cx="${x}" cy="${y}" rx="${z}" ry="${z * .72}" transform="rotate(${i * 47} ${x} ${y})" fill="#2b1710"/>`; }).join('');
+/* ---------- result card: 1080 x 1920, the same scene with the words set under it ---------- */
+let shot0 = null, shotB = null;
+const bean = name => {
+  const W = 1080, H = 1920, c = document.createElement('canvas'), x = c.getContext('2d'), M0 = '#a6a6a3', I = '#f4f4f2'; c.width = W; c.height = H; x.putImageData(shot0, 0, 0);
+  let g1 = x.createLinearGradient(0, 1190, 0, 1440); g1.addColorStop(0, '#06060600'); g1.addColorStop(1, '#060606e6'); x.fillStyle = g1; x.fillRect(0, 1190, W, H - 1190);
+  x.textAlign = 'center'; const put = (t, y, f, col, max, dir) => { x.font = `${f} ${FONT}`; x.fillStyle = col; x.direction = dir || 'rtl'; const k = Math.min(1, (max || 920) / x.measureText(t).width); x.save(); x.translate(W / 2, y); x.scale(k, k); x.fillText(t, 0, 0); x.restore(); }, line = y => { x.fillStyle = '#ffffff2e'; x.fillRect(110, y, W - 220, 2); };
+  const u = target(), r = S.main.tgt ? 'طحنة أعجبتني' : `تحميص ${CL[S.main.roast]}`; put('بنوجرام', 168, '400 58px', I); if (name) { put(name, 1430, '200 84px', I); put(`${r}، للـV60`, 1508, '300 40px', M0); } else { put(r, 1430, '200 84px', I); put('للـV60', 1508, '300 40px', M0); }
+  line(1588); const L = ['ode2', 'c40', 'kultra', 'df54'].map(i => M.GR.find(q => q.id === i)).filter(q => q && q.id !== S.main.g).slice(0, 3);
+  L.forEach((q, i) => { const X = W - 110 - 143 - i * 287, p = M.u2x(q, u); x.font = `300 58px ${FONT}`; x.fillStyle = I; x.direction = 'ltr'; x.fillText(p < q.lo - .5 || p > q.hi + .5 ? '—' : q.f(p), X, 1688); x.font = `300 30px ${FONT}`; x.fillStyle = M0; x.fillText(q.n.replace(/^(Fellow|1Zpresso) /, ''), X, 1740); }); line(1800); return c;
+};
+async function flatShot() {                                              // same card from the still, when there is no 3D
+  const im = $('#facepic'); if (!im.src) im.src = im.dataset.src; try { await im.decode(); } catch {}
+  const c = document.createElement('canvas'), x = c.getContext('2d'), G = g(), v = clampX(G, unit().dial(target())), {k, t} = ticksOf(G), U = 480 / 170; c.width = 1080; c.height = 1920; x.fillStyle = '#060606'; x.fillRect(0, 0, 1080, 1920); x.translate(540, 748); x.textAlign = 'center'; x.direction = 'ltr';
+  if (im.naturalWidth) { x.globalCompositeOperation = 'lighten'; x.drawImage(im, -480, -480, 960, 960); x.globalCompositeOperation = 'source-over'; } else for (const [r, f] of [[138.5, '#2c2d30'], [100.8, '#e9e7e2']]) { x.fillStyle = f; x.beginPath(); x.arc(0, 0, r * U, 0, 7); x.fill(); }
+  for (const q of t) { x.save(); x.rotate((q.a - (v - G.lo) * k) * Math.PI / 180); x.fillStyle = q.mj ? '#fffffff2' : '#ffffff73'; x.fillRect(-1.3, -(q.mj ? 151.2 : 147) * U, 2.6, (q.mj ? 8.5 : 4.3) * U); if (q.t != null) { x.font = `300 30px ${FONT}`; x.fillText(q.t, 0, -155 * U); } x.restore(); }
+  x.fillStyle = '#e8283f'; x.fillRect(-2.4, -167.5 * U, 4.8, 26.5 * U); x.fillStyle = '#3b3029'; x.direction = 'rtl'; x.font = `400 33px ${FONT}`; x.fillText('اطحن على', 0, -62 * U); x.direction = 'ltr'; x.font = `400 26px ${FONT}`; const w = x.measureText(G.n).width; x.save(); x.translate(0, 76 * U); x.scale(Math.min(1, 320 / w), 1); x.fillText(G.n, 0, 0); x.restore();
+  x.fillStyle = '#2b1c14'; x.textBaseline = 'middle'; x.font = `600 270px ${FONT}`; const n = G.f(v), z = Math.min(1, 430 / x.measureText(n).width); x.scale(z, z); x.fillText(n, 0, 14); return x.getImageData(0, 0, 1080, 1920);
+}
+let cardT = 0, made = null, nth = 0, making = false;
+const drawCard = () => { clearTimeout(cardT); cardT = 0; const k = ++nth, c = bean($('#dln').value.trim()); return made = new Promise(y => c.toBlob(b => { if (b && k === nth) { shotB = b; const o = $('#dli').src; $('#dli').src = URL.createObjectURL(b); if (/^blob:/.test(o)) setTimeout(() => URL.revokeObjectURL(o), 4000); } y(); }, 'image/jpeg', .93)); };
+on('#share', 'click', async () => {
+  if (making) return; making = true; const w = $('#shl'), t = w.textContent; w.textContent = 'أجهّز البطاقة…'; $('#share').setAttribute('aria-busy', 'true'); $('#dlm').textContent = '';
+  try {
+    await nap(40); await fonts; try { if (!G3 || G3.renderer.getContext().isContextLost()) throw 0; shot0 = G3.poster(1080, 1920, {x: .5, y: .3895, r: .25}); } catch { shot0 = await flatShot(); }
+    $('#dls').hidden = !dls; $('#dlh').hidden = !!dls; await drawCard(); try { await $('#dli').decode(); } catch {} $('#dlt').setAttribute('autofocus', ''); $('#dlg').showModal(); $('#dlt').removeAttribute('autofocus'); drift();
+  } finally { making = false; w.textContent = t; $('#share').removeAttribute('aria-busy'); }
+});
+on('#dln', 'input', () => { clearTimeout(cardT); cardT = setTimeout(drawCard, 220); }); on('#dlx', 'click', () => $('#dlg').close()); on('#dlg', 'click', e => { if (e.target === $('#dlg')) $('#dlg').close(); }); on('#dlg', 'close', () => { clearTimeout(cardT); cardT = 0; shot0 = null; drift(); });
+on('#dls', 'click', async () => { const m = $('#dlm'); m.className = 'msg'; m.textContent = ''; try { if (cardT) drawCard(); await made; await dls.save({filename: 'bnogram_result.jpg', data: shotB}); m.textContent = 'انحفظت الصورة.'; } catch (e) { if (e && e.code === 'declined') return; m.className = 'msg bad'; m.textContent = 'تعذّر الحفظ هنا. اضغط مطوّلًا على الصورة واحفظها.'; } });
+/* ---------- subscription: one free try each month, then 30 days without a limit ---------- */
+const FEE = 100, DAYS = 30, DAY = 864e5, kept = k => { try { return JSON.parse(localStorage.getItem('bnogram:' + k)); } catch { return null; } }, keep = (k, v) => { try { if (v == null) localStorage.removeItem('bnogram:' + k); else localStorage.setItem('bnogram:' + k, JSON.stringify(v)); } catch {} };
+const h53 = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const k = s.charCodeAt(i); a = Math.imul(a ^ k, 2654435761); b = Math.imul(b ^ k, 1597334677); } a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return 4294967296 * (2097151 & b) + (a >>> 0); };
+/* a subscriber is known by nine digits: eight from the account, one that catches a mistyped digit */
+const luhn = s => { let t = 0; for (let i = 0; i < s.length; i++) { let d = +s[i]; if ((s.length - i) % 2) { d *= 2; if (d > 9) d -= 9; } t += d; } return (10 - t % 10) % 10; }, numFor = s => { const n = String(h53('bnogram/' + s) % 1e8).padStart(8, '0'); return n + luhn(n); }, goodNum = s => /^\d{9}$/.test(s) && luhn(s.slice(0, 8)) === +s[8], triple = s => s.replace(/\d{3}(?=\d)/g, '$&\u00a0');
+const digits = s => String(s == null ? '' : s).replace(/[٠-٩۰-۹]/g, c => c.charCodeAt(0) & 15).replace(/\D/g, ''), https = u => { try { const x = new URL(String(u).trim()); return x.protocol === 'https:' && x.hostname.includes('.') ? x.href : ''; } catch { return ''; } };
+const waNum = s => { let d = digits(s).replace(/^00/, ''); if (/^05\d{8}$/.test(d)) d = '966' + d.slice(1); else if (/^5\d{8}$/.test(d)) d = '966' + d; return /^[1-9]\d{9,14}$/.test(d) ? d : ''; };
+const dayName = t => new Date(t).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', {day: 'numeric', month: 'long'}), mon = () => { const d = new Date; return d.getFullYear() * 12 + d.getMonth(); }, nextFree = () => { const d = new Date; return dayName(new Date(d.getFullYear(), d.getMonth() + 1, 1)); };
+Object.assign(PL, {'يوم': ['يوم واحد', 'يومين', 'أيام'], 'مشترك': ['مشترك واحد', 'مشتركين اثنين', 'مشتركين'], 'دقيقة': ['دقيقة', 'دقيقتين', 'دقائق'], 'ساعة': ['ساعة', 'ساعتين', 'ساعات']});
+const ago = t => { const m = Math.max(0, Math.floor((Date.now() - t) / 6e4)); return m < 1 ? 'الآن' : 'قبل ' + (m < 60 ? word(m, 'دقيقة') : m < 1440 ? word(Math.floor(m / 60), 'ساعة') : word(Math.floor(m / 1440), 'يوم')); };
+
+let own = kept('own') === 1, guest = own ? kept('guest') : null, paid = kept('sub') || {}, num = String(kept('num') || ''), uid = null, dbs = null, signed = null, asked = 0, shop = {link: '', wa: ''}, from = '#v60', joy = false;
+if (guest && !(Date.now() - guest.at < 12 * 36e5)) { guest = null; keep('guest'); } if (!goodNum(num)) num = '';
+const left = () => Math.max(0, (paid.u || 0) - Date.now()), daysLeft = () => Math.ceil(left() / DAY), boss = () => own && !guest, vip = () => boss() || left() > 0, waiting = () => asked > Date.now() - 7 * DAY;
+const spent = () => { const d = ((guest ? guest.free : S.main.free) || 0) - mon(); return d >= 0 && d < 13; }, locked = () => !vip() && spent();      // "not earlier than this month", so turning the clock back gives nothing
+const go = h => { if (location.hash === h) all(); else location.hash = h; }, shut = () => locked() && (go('#plan'), true);
+function spend() { if (vip()) return; if (guest) { guest.free = mon(); keep('guest', guest); } else { S.main.free = mon(); save('main'); } gate(); }
+function gate() {
+  const H = document.documentElement.classList, L = locked(), A = !boss() && left() > 0; H.toggle('lock', L); H.toggle('free', !vip()); H.toggle('boss', boss()); H.toggle('guest', !!guest);
+  $('#left').textContent = boss() ? '' : A ? `اشتراكك ساري إلى ${dayName(paid.u)}.` : L ? `محاولتك المجانية الجاية يوم ${nextFree()}.` : stacked.matches ? '' : 'عندك محاولة مجانية هذا الشهر.';
+  $('#mline').textContent = boss() ? 'استخدامك بلا حد لأنك صاحب الصفحة. من هنا تفعّل المشتركين وتوقفهم.' : A ? `ساري إلى ${dayName(paid.u)}، وباقي ${word(daysLeft(), 'يوم')}.` : `محاولة مجانية كل شهر، و${FEE} ريال في الشهر بلا حد. ${L ? `خلصت محاولة هذا الشهر، والجاية يوم ${nextFree()}.` : 'محاولة هذا الشهر جاهزة.'}`;
+  $('#mgo').textContent = boss() ? 'المشتركون' : A ? 'تفاصيل الاشتراك' : `اشترك بـ${FEE} ريال`; $('#mgo').setAttribute('href', boss() ? '#subs' : '#plan'); hp();
+}
+/* the burr reads time here: the ring is the month, the needle is what is left of it */
+const month30 = () => { const A = !boss() && left() > 0, at = A ? Math.min(DAYS, daysLeft()) : DAYS; return {id: 'm30-' + at, top: A ? 'اشتراكك' : 'الاشتراك', n: A ? 'بلا حد' : 'ريال في الشهر', say: A ? '∞' : String(FEE), at, lo: 0, hi: DAYS, mj: 5, f: i => i === at ? '' : String(i)}; };      // no label under the needle
+const crowd = () => { const n = running().length, hi = [20, 50, 100, 200, 500, 1000, 2000, 5000].find(v => v >= n) || 1e4; return {id: 'crowd-' + n, top: 'عندك', n: n > 1 && n < 11 ? 'مشتركين' : 'مشترك', say: String(n), at: n, lo: 0, hi, mj: hi === 20 ? 5 : hi === 50 ? 10 : hi / 10, cap: 17, f: i => i === n ? '' : String(i)}; };
+
+function plan() {
+  const A = left() > 0, L = locked(), out = signed === false, W = waiting() && !A, wa = shop.wa ? `https://wa.me/${shop.wa}?text=${encodeURIComponent(`مرحبًا، أبي أشترك في بنوجرام بـ${FEE} ريال في الشهر. رقمي: ${num}`)}` : '', to = shop.link || wa, can = !A && !out, show = (i, v) => $(i).hidden = !v;
+  put('#ph', A ? joy ? 'تفعّل اشتراكك' : 'اشتراكك ساري' : W ? 'وصل طلبك' : L ? 'خلصت محاولتك لهذا الشهر' : 'صوّر كل كيس بلا حد');
+  put('#pp', (A ? `صوّر وقِس وسجّل شوتاتك بلا حد إلى ${dayName(paid.u)}.` : W ? to ? 'نفعّله أول ما يتأكد الدفع، والصفحة تفتح لك من نفسها.' : 'نفعّل اشتراكك من عندنا، والصفحة تفتح لك من نفسها.' : L ? `اشترك بـ${FEE} ريال في الشهر وصوّر بلا حد، أو ارجع يوم ${nextFree()} لمحاولة جديدة.` : 'لك محاولة مجانية كل شهر، ومع الاشتراك تصوّر وتقيس بلا حد.') + (out && !A ? ' الاشتراك يحتاج حساب: سجّل دخولك في Claude وافتح الصفحة من جديد.' : ''));
+  const row = (a, b) => `<div><span>${a}</span><b>${b}</b></div>`, no = num && !out ? row('رقمك عندنا', `<bdi class="n">${triple(num)}</bdi> <button class="lnk q" type="button" id="pcopy">انسخ</button>`) : '', K = [A, daysLeft(), no].join(); if (plan.k !== K) { plan.k = K; $('#prow').innerHTML = (A ? row('باقي', word(daysLeft(), 'يوم')) : row('بدون اشتراك', 'محاولة في الشهر') + row('مع الاشتراك', 'بلا حد')) + no; }
+  show('#paya', can && to); if (to) $('#paya').href = to; $('#paya').textContent = !W ? `اشترك بـ${FEE} ريال` : shop.link ? 'افتح رابط الدفع' : 'افتح الواتساب'; show('#pwa', can && shop.link && wa); if (wa) $('#pwa').href = wa;
+  const more = A && daysLeft() <= 7 && !waiting(); show('#payb', can && !to && !W || more); $('#payb').textContent = more ? `جدّد بـ${FEE} ريال` : `اشترك بـ${FEE} ريال`; $('#payb').className = more ? 'alt' : 'btn'; show('#pgo', A);
+  $('#pn').textContent = A ? waiting() ? `وصل طلب التجديد. نضيف ${DAYS} يوم أول ما يتأكد الدفع.` : '' : `الاشتراك ${DAYS} يوم، وما يتجدد من نفسه.`; $('#pback').setAttribute('href', from); show('#pback', !A); show('#gx', !!guest);
+}
+const put = (i, t) => { const e = $(i); if (e.textContent !== t) e.textContent = t; }, say = (i, t, bad) => { const m = $(i); m.className = 'msg' + (bad ? ' bad' : ''); m.textContent = t; };
+let sending = false, ready = null;
+async function ask() {                                                   // tells the owner that this number wants a subscription
+  if (sending || (waiting() && left() <= 0)) return; sending = true; say('#pm', ''); await Promise.race([ready, nap(6000)]);
+  try { if (!dbs || !uid) throw 0; const at = Date.now(); await dbs.doc('asks/' + uid).set({n: num, at}); asked = at; } catch { if (signed === null) say('#pm', 'ما وصلنا لحسابك للحين. انتظر لحظة ثم أعد المحاولة.', 1); else if (signed) say('#pm', shop.link || shop.wa ? 'أرسل لنا رقمك مع إيصال الدفع، ونفعّل اشتراكك.' : 'انسخ رقمك وأرسله لصاحب الصفحة عشان يفعّله لك.'); } sending = false; plan();
+}
+on('#payb', 'click', ask); on('#paya', 'click', () => { ask(); }); on('#pgo', 'click', () => { open = false; });
+on('#prow', 'click', async e => { if (e.target.id !== 'pcopy') return; const b = e.target; try { await navigator.clipboard.writeText(num); b.textContent = 'نُسخ'; setTimeout(() => { b.textContent = 'انسخ'; }, 2200); } catch { say('#pm', 'المتصفح منع النسخ. اكتب الرقم كما هو ظاهر.', 1); } });
+async function cheer() {                                                 // paid: the burr runs once more and the plate says there is no limit
+  joy = true; const me = ++act; plan(); say('#pm', ''); scrollTo({top: 0, behavior: 'smooth'}); if (!G3) return all(); playing = true; G3.idle(); G3.ring(0); await Promise.all([nap(900), fonts]); if (me !== act) return; const R = month30(); collar(R, 0, true);
+  await Promise.race([G3.grind(R.say, {size: 1, cue: c => { if (me !== act) return; if (c === 'run') snd.grind(1.9); else { collar(R, R.at); snd.clicks(14); } }}), nap(11000), down()]); if (me !== act) return; playing = false; all();
+}
+
+/* ---------- the owner's desk: who asked, who is running, how they pay ---------- */
+let subs = new Map(), asks = new Map(), names = new Map(), late = false, armed = {}, stale = false, last = {}, queue = Promise.resolve(); const heard = new Set(); const running = () => { const t = Date.now(); return [...subs].filter(([n, c]) => goodNum(n) && +c.until > t); };
+const oops = e => e && e.code === 'quota_exceeded' ? 'امتلأت مساحة الحفظ. احذف اشتراكات منتهية ثم أعد المحاولة.' : 'ما انحفظ. تأكد من الاتصال وأعد المحاولة.';
+const work = (to, f) => queue = queue.then(async () => { try { if (!dbs) throw 0; await f(); } catch (e) { say(to, oops(e), 1); } });
+async function grant(n, name, to) {                                          // 30 more days, counted from the end of what is left
+  if (last.n === n && Date.now() - last.t < 2500) return;      // the same press twice is one month, not two
+  const c = subs.get(n), now = Date.now(), until = Math.max(now, (c && +c.until) || 0) + DAYS * DAY; await dbs.doc('subs/' + n).set({until, at: now}); last = {n, t: Date.now()}; subs.set(n, {until, at: now}); if (name) await dbs.doc('desk/' + n).set({name}); for (const [id, q] of [...asks]) if (String(q.n) === n) await dbs.doc('asks/' + id).delete(); say(to, `${triple(n)} ساري إلى ${dayName(until)}.`);
+}
+function list() {
+  if (view() !== 'subs') return; const now = Date.now(), k = running().length; put('#oc', heard.has('subs') && heard.has('asks') ? k ? `${word(k, 'مشترك')} الآن، يعني ${big(k * FEE)} ريال في الشهر.` : 'ما عندك مشتركين للحين. أول طلب اشتراك يظهر لك هنا.' : late ? 'تعذّر تحميل القائمة. تأكد من الاتصال ثم افتح الصفحة من جديد.' : 'أحمّل القائمة…');
+  const Q = [...asks].map(([id, q]) => ({id, n: String(q.n), at: +q.at || 0})).filter(q => goodNum(q.n)).sort((a, b) => b.at - a.at).slice(0, 50); $('#askbox').hidden = !Q.length; $('#asks').innerHTML = Q.map(q => `<li><div><b class="n">${triple(q.n)}</b><span>${E([names.get(q.n), subs.has(q.n) ? 'تجديد' : '', ago(q.at)].filter(Boolean).join('، '))}</span></div><button class="btn" type="button" data-do="on" data-n="${q.n}">فعّل</button><button type="button" data-do="no" data-n="${q.n}" data-id="${E(q.id)}" aria-label="احذف الطلب">×</button></li>`).join('');
+  const box = $('#slist'); if (box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') { stale = true; return; } stale = false;
+  const R = [...subs].filter(([n]) => goodNum(n)).map(([n, c]) => ({n, u: +c.until || 0, at: +c.at || 0})).sort((a, b) => (b.u > now) - (a.u > now) || b.at - a.at); $('#lbox').hidden = !R.length;
+  box.innerHTML = R.slice(0, 300).map(r => { const on = r.u > now, w = armed.n === r.n && now - armed.t < 4000; return `<li><input class="nm" id="nm${r.n}" data-n="${r.n}" maxlength="40" autocomplete="off" value="${E(names.get(r.n) || '')}" placeholder="اكتب اسمه" aria-label="اسم المشترك ${r.n}"><span>${on ? 'باقي ' + word(Math.ceil((r.u - now) / DAY), 'يوم') : 'انتهى ' + dayName(r.u)}</span><div><b class="n">${triple(r.n)}</b><button class="lnk" type="button" data-do="on" data-n="${r.n}">${on ? 'مدّد' : 'فعّل'} ${DAYS} يوم</button><button class="lnk" type="button" data-do="end" data-n="${r.n}">${w ? 'اضغط مرة أخرى' : on ? 'أوقف' : 'احذف'}</button></div></li>`; }).join('');
+}
+const desk = () => { if (view() !== 'subs') return; list(); const R = crowd(); dial(R, R.at); fit($('#hn'), R.say); stage('subs'); };
+on('#v-subs', 'click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const n = b.dataset.n, to = b.closest('#asks') ? '#sm0' : '#sm2'; for (const i of ['#sm', '#sm0', '#sm2']) say(i, ''); if (b.dataset.do === 'no') return work(to, async () => { await dbs.doc('asks/' + b.dataset.id).delete(); }); if (b.dataset.do === 'on') return work(to, async () => { b.disabled = true; try { await grant(n, '', to); } finally { b.disabled = false; } snd.clicks(4); desk(); });
+  if (armed.n !== n || Date.now() - armed.t > 4000) { armed = {n, t: Date.now()}; list(); setTimeout(() => { if (armed.n === n && Date.now() - armed.t >= 4000) { armed = {}; list(); } }, 4100); return; } armed = {};
+  work(to, async () => { const c = subs.get(n) || {}; if (+c.until > Date.now()) { await dbs.doc('subs/' + n).set({until: Date.now(), at: +c.at || 0}); say(to, `توقّف ${triple(n)}.`); } else { await dbs.doc('subs/' + n).delete(); await dbs.doc('desk/' + n).delete(); say(to, `انحذف ${triple(n)}.`); } desk(); });
+});
+on('#slist', 'change', e => { const n = e.target.dataset.n, v = e.target.value.trim().slice(0, 40); if (n) work('#sm2', async () => { if (v) await dbs.doc('desk/' + n).set({name: v}); else await dbs.doc('desk/' + n).delete(); }); }); on('#slist', 'focusout', () => setTimeout(() => { if (stale) list(); }, 250));
+on('#sf', 'submit', e => { e.preventDefault(); const n = digits($('#snum').value), v = $('#sname').value.trim().slice(0, 40); if (!n && Date.now() - (last.t || 0) < 1500) return; if (!goodNum(n)) { say('#sm', n.length === 9 ? 'في الرقم خانة غلط. انسخه من صفحة المشترك.' : 'رقم المشترك 9 خانات. تلقاه في صفحة اشتراكه.', 1); return $('#snum').focus(); } say('#sm', ''); work('#sm', async () => { await grant(n, v, '#sm'); $('#snum').value = $('#sname').value = ''; snd.clicks(4); desk(); }); });
+on('#shs', 'click', () => { const l = $('#plink').value.trim(), w = $('#wa').value.trim(), link = https(l), wa = waNum(w); if (l && !link) return say('#shm', 'رابط الدفع لازم يبدأ بـ https://', 1); if (w && !wa) return say('#shm', 'رقم الواتساب ناقص. اكتبه مثل 0501234567.', 1); work('#shm', async () => { await dbs.doc('shop/info').set({link, wa}); shop = {link, wa}; fill(true); say('#shm', link || wa ? 'انحفظ. زر الاشتراك يفتحه الآن.' : 'انحفظ. زر الاشتراك يرسل لك الطلب هنا.'); }); });
+const fill = hard => { for (const [i, v] of [['#plink', shop.link], ['#wa', shop.wa]]) { const e = $(i); if (hard || (e.value === (e.dataset.v || '') && e !== document.activeElement)) e.value = e.dataset.v = v; } };
+/* the owner can walk through the page as a visitor: one try, the lock, the subscription, then back */
+function visitor(on1) {
+  guest = on1 ? {at: Date.now(), free: 0} : null; keep('guest', guest); paid = {}; keep('sub'); asked = 0; joy = false; plan.k = 0; for (const i of ['#sm', '#sm0', '#sm2', '#pm']) say(i, ''); if (dbs && uid && num) (async () => { for (const p of ['subs/' + num, 'asks/' + uid, 'desk/' + num]) try { await dbs.doc(p).delete(); } catch {} })();
+  cancel(); open = false; run++; ph = []; meas = false; used = null; tiles(); gate(); scrollTo(0, 0); go(on1 ? '#v60' : '#subs');
+}
+on('#gon', 'click', () => visitor(true)); on('#gx', 'click', () => visitor(false)); on('#gx2', 'click', () => visitor(false));
+
+async function member() {                                                // who is looking, and what they have
+  let db = null, user = null, id = null, o = false; try { if (window.claude && claude.use) { [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); if (user) { id = await user.id(); o = await user.isOwner(); } } } catch {}
+  uid = id; dbs = db; signed = !!db; if (db && id) talkOn(db, id); else if (view() === 'talk') talk(); if (o === true) { own = true; keep('own', 1); } else if (id) { own = false; guest = null; keep('own'); keep('guest'); }      // no answer at all keeps what this browser already knew
+  const n = id ? numFor(id) : num || numFor(Math.random() + '/' + Date.now()); if (n !== num) { num = n; keep('num', n); } if (paid.n !== num) { paid = {}; keep('sub'); } gate(); if (tab() === 'plan' || tab() === 'subs') all(); if (!db) return;
+  const sure = s => s.exists || !(s.metadata && s.metadata.fromCache), no = () => {};
+  db.doc('subs/' + num).onSnapshot(s => { if (!sure(s)) return; const u = s.exists ? +s.data().until || 0 : 0, was = left() > 0; if (u === (paid.u || 0)) return; paid = u ? {n: num, u} : {}; keep('sub', u ? paid : null); if (left() > 0) asked = 0; else joy = false; gate(); if (view() !== 'plan') return; if (!was && left() > 0) cheer(); else all(); }, no);
+  db.doc('shop/info').onSnapshot(s => { if (!sure(s)) return; const v = s.exists ? s.data() : {}; shop = {link: https(v.link || ''), wa: waNum(v.wa || '')}; fill(); if (view() === 'plan') { say('#pm', ''); plan(); } }, no);
+  if (id) db.doc('asks/' + id).onSnapshot(s => { if (!sure(s)) return; const a = s.exists ? +s.data().at || 0 : 0; if (a === asked) return; asked = a; if (view() === 'plan') plan(); }, no);
+  if (!own) return; setTimeout(() => { if (heard.size < 3) { late = true; list(); } }, 10000); const hear = (p, f) => db.collection(p).onSnapshot(s => { f(new Map(s.docs.map(d => [d.id, d.data() || {}]))); heard.add(p); if (view() === 'subs') desk(); }, () => { late = true; list(); });
+  hear('subs', m => { subs = m; }); hear('asks', m => { asks = m; const k = [...m.values()].filter(q => goodNum(String(q.n))).length; $('#ownb').hidden = !k; $('#ownb').textContent = k > 99 ? '99+' : k; }); hear('desk', m => { names = new Map([...m].map(([k, v]) => [k, String(v.name || '').slice(0, 40)])); });
+}
+setInterval(() => { if (document.hidden) return; gate(); if (view() === 'subs') list(); else if (view() === 'plan' && !playing) plan(); }, 60000);
+/* ---------- community: recipes and opinions per crop, each number converted to your grinder ---------- */
+PL['وصفة'] = ['وصفة واحدة', 'وصفتين', 'وصفات']; PL['إعجاب'] = ['إعجاب واحد', 'إعجابين', 'إعجابات'];
+const TK = {db: null, me: null, docs: new Map(), mine: null, ready: false, late: false, open: '', focus: '', edit: '', m: 'v60', cm: 'v60', stars: 0, q: '', armed: '', boot: 0};
+const tnorm = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const tstr = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, n) : '';
+const tnum = (v, lo, hi) => { const x = typeof v === 'number' ? v : NaN; return isFinite(x) && x >= lo && x <= hi ? x : null; };
+const GOK = id => M.GR.some(x => x.id === id);
+function tclean(d) {                                                     // other people's documents are untrusted: keep only well-formed recipes
+  if (!d || typeof d !== 'object') return null; const out = [], seen = new Set();
+  for (const r of Array.isArray(d.items) ? d.items.slice(0, 30) : []) {
+    if (!r || typeof r !== 'object') continue; const id = tstr(r.id, 16), crop = tstr(r.crop, 50), ok = GOK(r.g);
+    if (!crop || !/^[a-z0-9]{4,16}$/.test(id) || seen.has(id)) continue; seen.add(id);
+    out.push({id, crop, roaster: tstr(r.roaster, 40), m: r.m === 'esp' ? 'esp' : 'v60', g: ok ? r.g : 'x', gn: ok ? '' : tstr(r.gn, 30), x: ok ? tnum(r.x, -40, 400) : null, xs: ok ? '' : tstr(r.xs, 12), dose: tnum(r.dose, 3, 60), out: tnum(r.out, 10, 1500), temp: tnum(r.temp, 70, 100), time: tnum(r.time, 5, 900), stars: Math.round(tnum(r.stars, 0, 5) || 0), note: tstr(r.note, 280), at: tnum(r.at, 0, 9e15) || 0});
+  }
+  return {name: tstr(d.name, 24), items: out, likes: Array.isArray(d.likes) ? [...new Set(d.likes.filter(k => typeof k === 'string' && k.length < 200))].slice(0, 300) : []};
+}
+const tout = (GB, x, u, same) => x < GB.lo - .5 || x > GB.hi + .5 ? {G: GB, out: true, same} : {G: GB, x: clampX(GB, x), s: GB.f(clampX(GB, x)), u, same};
+function tconv(r) {                                                      // their dial -> microns -> your dial (with your own calibration for V60)
+  if (r.g === 'x' || r.x == null) return {why: 'x'}; const GA = G(r.g);
+  if (r.m === 'v60') { const GB = g(), u = M.x2u(GA, r.x); return tout(GB, unit().dial(u), u, GA.id === GB.id); }
+  const GB = ge(); if (!GB.esp || !GA.esp) return {why: 'esp', G: GB}; return tout(GB, GB.esp + (r.x - GA.esp) * M.umE(GA) / M.umE(GB), null, GA.id === GB.id);
+}
+const mmss = t => Math.floor(t / 60) + ':' + String(Math.round(t % 60)).padStart(2, '0');
+const tparT = s => { const v = String(s).trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g, '.'), m = v.match(/^(\d{1,2})[:.،:](\d{1,2})$/); return m && TK.m === 'v60' ? +m[1] * 60 + +m[2] : M.num(v) * (TK.m === 'v60' && M.num(v) < 15 ? 60 : 1); };
+function tcrops() {
+  const C = new Map(), L = new Map(), mine = new Set(TK.mine ? TK.mine.likes : []);
+  for (const [u, d] of TK.docs) for (const k of d.likes) if (!k.startsWith(u + '/')) L.set(k, (L.get(k) || 0) + 1);
+  for (const [u, d] of TK.docs) for (const r of d.items) {
+    const k = tnorm(r.crop) + '|' + tnorm(r.roaster); let c = C.get(k); if (!c) C.set(k, c = {k, nm: new Map(), ro: new Map(), list: [], at: 0, st: []});
+    c.nm.set(r.crop, (c.nm.get(r.crop) || 0) + 1); if (r.roaster) c.ro.set(r.roaster, (c.ro.get(r.roaster) || 0) + 1); const key = u + '/' + r.id;
+    c.list.push({...r, uid: u, who: d.name || 'عضو في بنوجرام', key, likes: L.get(key) || 0, liked: mine.has(key)}); c.at = Math.max(c.at, r.at); if (r.stars) c.st.push(r.stars);
+  }
+  const top = m => [...m].sort((a, b) => b[1] - a[1])[0];
+  return [...C.values()].map(c => ({...c, name: top(c.nm)[0], roaster: c.ro.size ? top(c.ro)[0] : '', avg: c.st.length ? c.st.reduce((a, b) => a + b, 0) / c.st.length : 0, list: c.list.sort((a, b) => b.likes - a.likes || b.at - a.at)})).sort((a, b) => b.list.length - a.list.length || b.at - a.at);
+}
+const ARR = '<svg width="64" height="16" viewBox="0 0 92 20" fill="none" stroke="#a6a6a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M90 10H3M11 2L3 10l8 8"/></svg>';
+const tparts = r => (r.m === 'v60' ? [r.dose && nf(r.dose, 1) + ' غ بن', r.out && nf(r.out) + ' غ ماء', r.temp && nf(r.temp) + '°', r.time && mmss(r.time)] : [r.dose && nf(r.dose, 1) + ' غ بن', r.out && nf(r.out, 1) + ' غ في الكوب', r.time && nf(r.time) + ' ثانية']).filter(Boolean).join('، ');
+const stars = n => n ? `<span class="st" role="img" aria-label="${n} من 5">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>` : '';
+function rcard(r) {
+  const c = tconv(r), me = r.uid === TK.me, a = r.g === 'x' ? r.xs || '—' : G(r.g).f(r.x), gn = r.g === 'x' ? r.gn || 'مطحنة أخرى' : G(r.g).n, p = tparts(r);
+  const to = c.why === 'x' ? ['مطحنته غير مدرجة، فما نقدر نحوّل رقمها', '—'] : c.why === 'esp' ? [c.G.n + ' ليست للإسبريسو', '—'] : c.out ? ['خارج نطاق ' + c.G.n, '—'] : [c.same ? 'نفس مطحنتك ' + c.G.n : 'على مطحنتك ' + c.G.n, c.s];
+  return `<li class="rc" data-key="${E(r.key)}" aria-current="${TK.focus === r.key}"><div class="rh"><b dir="auto">${E(r.who)}</b><span>${r.m === 'v60' ? 'V60' : 'إسبريسو'}</span>${stars(r.stars)}</div>`
+    + `<div class="go sm"><div><small dir="auto">على ${E(gn)}</small><b>${E(a)}</b></div>${ARR}<div class="to"><small>${E(to[0])}</small><b class="${String(to[1]).replace('.', '').length > 2 ? 'lg' : ''}">${E(to[1])}</b></div></div>`
+    + (p ? `<p class="rp">${E(p)}</p>` : '') + (r.note ? `<p class="rn" dir="auto">${E(r.note)}</p>` : '')
+    + `<div class="ra">${c.s ? `<button type="button" class="alt" data-do="use">اعتمدها على مطحنتي</button>` : ''}${me ? `<span class="mut" style="font-size:15px">${r.likes ? word(r.likes, 'إعجاب') : 'وصفتك'}</span><button type="button" class="lnk" data-do="edit">عدّل</button><button type="button" class="lnk" data-do="del">${TK.armed === r.key ? 'اضغط مرة ثانية للحذف' : 'احذف'}</button>` : `<button type="button" class="lnk" data-do="like" aria-pressed="${r.liked}">${r.liked ? 'أعجبتك' : 'أعجبتني'}${r.likes ? '، ' + word(r.likes, 'إعجاب') : ''}</button>`}${boss() && !me ? `<button type="button" class="lnk" data-do="hide">${TK.armed === r.key ? 'اضغط مرة ثانية للإخفاء' : 'أخفِ الوصفة'}</button>` : ''}</div></li>`;
+}
+function tfocus() {
+  if (TK.focus === 'conv') return TK.cv && TK.cv.s ? TK.cv : null; if (!TK.focus) return null;
+  for (const c of tcrops()) for (const r of c.list) if (r.key === TK.focus) { const v = tconv(r); return v.s ? v : null; } return null;
+}
+const gOpts = (sel, esp, pick) => { $(sel).innerHTML = M.GR.filter(x => !esp || x.esp).map(x => `<option value="${x.id}"${x.id === pick ? ' selected' : ''}>${E(x.n)}</option>`).join('') + `<option value="x"${pick === 'x' ? ' selected' : ''}>مطحنة غير مدرجة</option>`; };
+function tform(keep) {
+  const esp = TK.m === 'esp'; for (const b of document.querySelectorAll('#tmth button')) b.setAttribute('aria-pressed', b.dataset.m === TK.m);
+  if (!keep) { const mine = esp ? S.main.ge : S.main.g; gOpts('#tg', esp, GOK(mine) && (!esp || G(mine).esp) ? mine : 'x'); }
+  $('#tgnw').hidden = $('#tg').value !== 'x'; $('#thw').hidden = esp; $('#tol2').textContent = esp ? 'الوزن في الكوب، غرام' : 'الماء، غرام'; $('#ttl').textContent = esp ? 'الوقت، ثانية' : 'الوقت، دقيقة:ثانية'; $('#tt').placeholder = esp ? '28' : '3:00'; $('#to').placeholder = esp ? '36' : '250'; $('#td').placeholder = esp ? '18' : '15';
+  const G0 = $('#tg').value === 'x' ? null : G($('#tg').value); $('#tx').placeholder = G0 ? G0.f(esp ? G0.esp : M.u2x(G0, 600)) : '';
+  $('#tst').innerHTML = [1, 2, 3, 4, 5].map(i => `<button type="button" role="radio" aria-checked="${TK.stars === i}" aria-label="${i} من 5" data-s="${i}" class="${i <= TK.stars ? 'on' : ''}">★</button>`).join('');
+  $('#fh').textContent = TK.edit ? 'عدّل وصفتك' : 'أضف وصفتك'; $('#tsend').textContent = TK.edit ? 'احفظ التعديل' : 'انشر الوصفة'; $('#tcan').hidden = !TK.edit;
+}
+function tcv() {
+  const esp = TK.cm === 'esp'; for (const b of document.querySelectorAll('#cm button')) b.setAttribute('aria-pressed', b.dataset.m === TK.cm);
+  if (!$('#cg').options.length || $('#cg').dataset.m !== TK.cm) { const was = $('#cg').value; gOpts('#cg', esp, GOK(was) && (!esp || G(was).esp) ? was : esp ? 'df64v' : 'ode2'); $('#cg').querySelector('[value=x]').remove(); $('#cg').dataset.m = TK.cm; }
+  const GA = G($('#cg').value), raw = $('#cx').value.trim(), x = raw ? GA.p(raw) : NaN, mine = esp ? ge() : g(); $('#cx').placeholder = GA.f(esp ? GA.esp : M.u2x(GA, 600)); $('#cyl').textContent = 'على ' + mine.n;
+  TK.cv = isFinite(x) ? tconv({m: TK.cm, g: GA.id, x}) : null; const v = TK.cv;
+  $('#cy').textContent = v && v.s ? v.s : '—'; $('#cnote').textContent = !raw ? '' : !isFinite(x) ? 'اكتب الرقم كما يظهر على مطحنته.' : v.why === 'esp' ? `${v.G.n} ليست للإسبريسو. اختر مطحنة إسبريسو من «مطحنتي».` : v.out ? `هذي الطحنة خارج نطاق ${v.G.n}.` : v.same ? 'نفس مطحنتك، فالرقم نفسه' + (esp || !unit().n ? '.' : '، مصحّح على معايرة مطحنتك.') : esp ? 'محسوبة من فرق الطحنة عن رقم الإسبريسو المعتاد في كل مطحنة. ابدأ منه، والمستشار يضبطه من أول شوت.' : unit().n ? 'محوّل عبر مقاس الحبيبات، ومصحّح على معايرة مطحنتك.' : 'محوّل عبر مقاس الحبيبات بالميكرون. نقطة بداية، ويصير أدق لما تعاير مطحنتك.';
+}
+function talk() {
+  const C = tcrops(), q = tnorm(TK.q), V = q ? C.filter(c => tnorm(c.name + ' ' + c.roaster).includes(q)) : C, Gm = g(), Ge = ge();
+  $('#tp').textContent = `كل وصفة مكتوبة على مطحنة صاحبها، ونحوّل رقمها إلى مطحنتك ${Gm.n}${Ge.esp && Ge.id !== Gm.id ? ` وللإسبريسو إلى ${Ge.n}` : ''}.`;
+  say('#tstat', !TK.db ? (signed === false ? 'سجّل دخولك في Claude عشان تشوف وصفات المجتمع وتنشر وصفتك.' : '') : !TK.ready ? (TK.late ? 'ما وصلنا للمجتمع. تأكد من الاتصال، والصفحة تكمل لحالها.' : 'نجيب الوصفات…') : '');
+  $('#crops').innerHTML = V.slice(0, 80).map(c => `<li><button type="button" class="crop" data-k="${E(c.k)}" aria-pressed="${c.k === TK.open}"><span class="cn"><b dir="auto">${E(c.name)}</b><span>${c.roaster ? `<bdi>${E(c.roaster)}</bdi>، ` : ''}${word(c.list.length, 'وصفة')}</span></span>${c.avg ? `<span class="st" role="img" aria-label="متوسط التقييم ${nf(c.avg, 1)} من 5">★ ${nf(c.avg, 1)}</span>` : ''}</button></li>`).join('');
+  $('#crops').hidden = !V.length; $('#tnone').hidden = !(TK.ready && !V.length); $('#tnone').textContent = q ? 'ما لقينا محصول بهذا الاسم. انشر أول وصفة له.' : 'ما فيه وصفات للحين. انشر أول وصفة، ويشوفها كل من يفتح بنوجرام على مطحنته.';
+  const c = C.find(x => x.k === TK.open); if (TK.open && !c && TK.ready) TK.open = ''; $('#rbox').hidden = !c;
+  if (c) { $('#rh').textContent = c.name; $('#rsub').textContent = [c.roaster && 'من ' + c.roaster, word(c.list.length, 'وصفة'), c.avg && 'متوسط التقييم ' + nf(c.avg, 1) + ' من 5'].filter(Boolean).join('، ') + '.'; $('#recs').innerHTML = c.list.map(rcard).join(''); }
+  $('#tcl').innerHTML = C.slice(0, 200).map(x => `<option value="${E(x.name)}">`).join(''); $('#trl').innerHTML = [...new Set(C.map(x => x.roaster).filter(Boolean))].slice(0, 100).map(x => `<option value="${E(x)}">`).join('');
+  if (document.activeElement !== $('#tw') && !$('#tw').value && TK.mine) $('#tw').value = TK.mine.name; tform(!!$('#tg').options.length); tcv();
+  const f = tfocus(); if (f) { dial(f.G, f.x); fit($('#hn'), f.s); }
+}
+const tlater = () => { clearTimeout(TK.boot); TK.boot = setTimeout(() => { if (!TK.ready) { TK.late = true; if (view() === 'talk') talk(); } }, 10000); };
+function talkOn(db, me) {
+  TK.db = db; TK.me = me; tlater();
+  db.collection('talk').onSnapshot(s => {
+    const m = new Map(); for (const d of s.docs) { const v = tclean(d.data()); if (v) m.set(d.id, v); } TK.docs = m;
+    if (!(s.metadata && s.metadata.fromCache)) { TK.ready = true; TK.late = false; clearTimeout(TK.boot); } if (me) TK.mine = m.get(me) || (TK.ready ? {name: '', items: [], likes: []} : TK.mine);
+    if (view() === 'talk' && !document.querySelector('#v-talk :focus')) { talk(); stage('talk'); } else if (view() === 'talk') { const y = document.activeElement; talk(); stage('talk'); if (y && document.activeElement !== y) y.focus(); }
+  }, () => { TK.late = true; if (view() === 'talk') talk(); });
+}
+let tq = Promise.resolve();
+const twrite = (to, path, data) => tq = tq.then(async () => { if (!TK.db || !TK.me) { say(to, signed === false ? 'سجّل دخولك في Claude عشان تنشر.' : 'لحظة، نتصل بالمجتمع…', 1); return false; } if (!TK.ready) { say(to, 'لحظة، نجيب الوصفات قبل الحفظ…', 1); return false; }
+  try { await TK.db.doc(path).set(data); return true; } catch (e) { say(to, e && /permission|denied|invalid/i.test(String(e.code || e.message || '')) ? 'هذا الرابط ما يسمح بالنشر. اطلب من صاحب الصفحة صلاحية المشاركة.' : oops(e), 1); return false; } });
+const tmine = () => copy(TK.mine || {name: '', items: [], likes: []});
+on('#tq', 'input', e => { TK.q = e.target.value; talk(); });
+on('#tadd', 'click', () => { $('#fbox').scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'start'}); setTimeout(() => $('#tc').focus({preventScroll: true}), still ? 0 : 450); });
+on('#crops', 'click', e => { const b = e.target.closest('.crop'); if (!b) return; TK.open = b.dataset.k; const c = tcrops().find(x => x.k === TK.open); TK.focus = c && c.list.length ? c.list[0].key : ''; TK.armed = ''; say('#rm', ''); talk(); stage('talk'); if (stacked.matches || innerWidth < 900) $('#rbox').scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'start'}); });
+on('#recs', 'click', e => {
+  const li = e.target.closest('.rc'); if (!li) return; const key = li.dataset.key, b = e.target.closest('[data-do]'), r = tcrops().flatMap(c => c.list).find(x => x.key === key); if (!r) return;
+  if (!b) { if (TK.focus !== key) { TK.focus = key; TK.armed = ''; talk(); stage('talk'); } return; } const d = b.dataset.do; say('#rm', '');
+  if (d === 'use') { const c = tconv(r); if (!c.s) return; if (r.m === 'v60') { S.main.tgt = {u: c.u, n: r.crop}; S.main.taste = 0; save('main'); open = true; location.hash = '#v60'; $('#mhome').textContent = `تم. القرص على وصفة ${r.who}، محوّلة إلى ${c.G.n}.`; } else { newCof(r.crop, {T: r.time || 28, Y: r.out || 36, x0: c.x, s0: 15 / M.umE(ge())}); location.hash = '#espresso'; } return; }
+  if (d === 'like') { const m = tmine(), on1 = m.likes.includes(key); m.likes = on1 ? m.likes.filter(k => k !== key) : [key, ...m.likes].slice(0, 300); twrite('#rm', 'talk/' + TK.me, m); return; }
+  if (d === 'edit') { TK.edit = r.id; TK.m = r.m; tform(); $('#tg').value = r.g; $('#tgn').value = r.gn || ''; $('#tc').value = r.crop; $('#tr').value = r.roaster; $('#tx').value = r.g === 'x' ? r.xs : G(r.g).f(r.x); $('#td').value = r.dose ? nf(r.dose, 1) : ''; $('#to').value = r.out ? nf(r.out, 1) : ''; $('#tt').value = r.time ? (r.m === 'v60' ? mmss(r.time) : nf(r.time)) : ''; $('#th').value = r.temp ? nf(r.temp) : ''; TK.stars = r.stars; $('#tn').value = r.note; tform(true); say('#tm', ''); $('#fbox').scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'start'}); return; }
+  if (d === 'del' || d === 'hide') { if (TK.armed !== key) { TK.armed = key; talk(); setTimeout(() => { if (TK.armed === key) { TK.armed = ''; if (view() === 'talk') talk(); } }, 4000); return; } TK.armed = '';
+    const own = d === 'del', src = own ? tmine() : copy(TK.docs.get(r.uid) || {}); if (!src.items) return; src.items = src.items.filter(x => x.id !== r.id); if (TK.edit === r.id) { TK.edit = ''; tform(true); }
+    twrite('#rm', 'talk/' + (own ? TK.me : r.uid), src).then(ok => { if (ok) say('#rm', own ? 'انحذفت وصفتك.' : 'انخفت الوصفة عن الجميع.'); }); }
+});
+on('#tmth', 'click', e => { const m = e.target.dataset.m; if (m && m !== TK.m) { TK.m = m; tform(); } });
+on('#tg', 'change', () => tform(true));
+on('#tst', 'click', e => { const s = +e.target.dataset.s; if (s) { TK.stars = TK.stars === s ? 0 : s; tform(true); } });
+on('#tcan', 'click', () => { TK.edit = ''; $('#tform').reset(); TK.stars = 0; tform(); say('#tm', ''); });
+on('#tform', 'submit', async e => {
+  e.preventDefault(); say('#tm', ''); const esp = TK.m === 'esp', gid = $('#tg').value, GA = gid === 'x' ? null : G(gid), crop = tstr($('#tc').value, 50), raw = $('#tx').value.trim(), x = GA ? GA.p(raw) : null;
+  const n = (i, lo, hi) => { const v = $(i).value.trim(); if (!v) return null; const z = M.num(v); return isFinite(z) && z >= lo && z <= hi ? z : NaN; }, dose = n('#td', 3, 60), out = esp ? n('#to', 10, 120) : n('#to', 50, 1500), temp = esp ? null : n('#th', 70, 100), tv = $('#tt').value.trim(), time = tv ? tparT(tv) : null;
+  const bad = !crop ? ['#tc', 'اكتب اسم المحصول.'] : !raw ? ['#tx', 'اكتب رقم الطحنة.'] : GA && (!isFinite(x) || x < GA.lo - 1 || x > GA.hi + 1) ? ['#tx', `رقم الطحنة على ${GA.n} يكون بين ${GA.f(GA.lo)} و${GA.f(GA.hi)}.`] : !GA && !tstr($('#tgn').value, 30) ? ['#tgn', 'اكتب اسم المطحنة.'] : Number.isNaN(dose) ? ['#td', 'وزن البن بين 3 و60 غرام.'] : Number.isNaN(out) ? ['#to', esp ? 'الوزن في الكوب بين 10 و120 غرام.' : 'الماء بين 50 و1500 غرام.'] : time != null && !(time >= (esp ? 5 : 30) && time <= (esp ? 120 : 900)) ? ['#tt', esp ? 'الوقت بالثواني، مثل 28.' : 'اكتب الوقت مثل 3:00.'] : Number.isNaN(temp) ? ['#th', 'الحرارة بين 70 و100.'] : null;
+  if (bad) { say('#tm', bad[1], 1); $(bad[0]).focus(); return; }
+  const m = tmine(), id = TK.edit || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).slice(0, 16), was = m.items.find(i => i.id === id);
+  const item = {id, crop, roaster: tstr($('#tr').value, 40), m: TK.m, g: GA ? gid : 'x', ...(GA ? {x: Math.round(x * 100) / 100} : {gn: tstr($('#tgn').value, 30), xs: tstr(raw, 12)}), dose: dose == null ? null : dose, out: out == null ? null : out, temp: temp == null ? null : temp, time: time == null ? null : Math.round(time), stars: TK.stars, note: tstr($('#tn').value, 280), at: was ? was.at : Date.now()};
+  m.name = tstr($('#tw').value, 24); m.items = [item, ...m.items.filter(i => i.id !== id)].slice(0, 30); $('#tsend').disabled = true;
+  const ok = await twrite('#tm', 'talk/' + TK.me, m); $('#tsend').disabled = false; if (!ok) return;
+  const edited = !!TK.edit; TK.edit = ''; const nm = $('#tw').value; $('#tform').reset(); $('#tw').value = nm; TK.stars = 0; TK.mine = tclean(m); TK.docs.set(TK.me, TK.mine);
+  TK.open = tnorm(crop) + '|' + tnorm(item.roaster); TK.focus = TK.me + '/' + id; tform(); talk(); stage('talk'); say('#rm', edited ? 'انحفظ التعديل.' : 'انتشرت وصفتك. كل من يفتحها يشوف رقمها على مطحنته.'); $('#rbox').scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'start'});
+});
+on('#cm', 'click', e => { const m = e.target.dataset.m; if (m && m !== TK.cm) { TK.cm = m; tcv(); if (TK.focus === 'conv') { stage('talk'); talk(); } } });
+for (const ev of ['input', 'change']) { on('#cx', ev, () => { tcv(); TK.focus = TK.cv && TK.cv.s ? 'conv' : TK.focus === 'conv' ? '' : TK.focus; for (const li of document.querySelectorAll('#recs .rc')) li.setAttribute('aria-current', li.dataset.key === TK.focus); const f = tfocus(); if (f) { dial(f.G, f.x); fit($('#hn'), f.s); } stage('talk'); $('#dial').classList.toggle('bare', !f); }); }
+on('#cg', 'change', () => $('#cx').dispatchEvent(new Event('input')));
+/* ---------- routing ---------- */
+const tab = () => { const t = ({'#espresso': 'espresso', '#talk': 'talk', '#grinder': 'grinder', '#plan': 'plan', '#subs': 'subs'})[location.hash] || 'v60'; return t === 'plan' && boss() ? 'subs' : t === 'subs' && !boss() ? 'plan' : t; }, view = () => tab() === 'v60' ? (scan ? 'scan' : ph.length || meas ? 'shot' : open ? 'v60' : 'home') : tab() === 'espresso' && !ge().esp ? 'noesp' : tab();
+function all() {
+  gate(); const t = tab(), v = view(), b = S.main.bean; if (t !== 'plan' && t !== 'subs') from = '#' + t; for (const k of ['home', 'scan', 'v60', 'shot', 'espresso', 'noesp', 'talk', 'grinder', 'plan', 'subs']) $('#v-' + k).hidden = k !== v; $('#clock').hidden = v !== 'espresso'; $('#openpic').hidden = !($('#dial').hidden = v === 'home' || v === 'noesp'); $('#dial').classList.toggle('bare', !(['v60', 'grinder', 'plan', 'subs'].includes(v) || (v === 'talk' && tfocus()))); $('#v-v60').classList.toggle('in', v === 'v60' && fresh); if (v !== 'v60') $('#roast').hidden = true;
+  for (const k of ['v60', 'espresso', 'talk', 'grinder']) $('#t-' + k)[k === t ? 'setAttribute' : 'removeAttribute']('aria-current', 'page'); $('#hg').textContent = (n => innerWidth < 900 ? n.replace(/^(Fellow|1Zpresso|Comandante|Timemore|KINGrinder|Baratza) /, '') : n)((t === 'espresso' ? ge() : g()).n); $('#hg').style.display = ['grinder', 'plan', 'subs', 'talk'].includes(t) ? 'none' : ''; for (const [i, k] of [['#subl', 'plan'], ['#ownl', 'subs']]) $(i)[k === t ? 'setAttribute' : 'removeAttribute']('aria-current', 'page');
+  const past = b || S.main.tgt || (S.main.cal[S.main.g] || []).length; $('#again0').hidden = !past; if (past) $('#again0').textContent = 'رقمك الأخير ' + g().f(clampX(g(), unit().dial(target())));
+  if (v === 'noesp') $('#neh').textContent = ge().n + ' ليست للإسبريسو'; else if (v === 'v60') v60(); else if (v === 'shot') res(); else if (v === 'espresso') esp(); else if (v === 'grinder') { mine(); v60(); if (dls) pdf = pdf || cardPdf(); } else if (v === 'plan') { if (left() <= 0) joy = false; plan(); const R = month30(); dial(R, R.at); fit($('#hn'), R.say); } else if (v === 'subs') { list(); const R = crowd(); dial(R, R.at); fit($('#hn'), R.say); } else if (v === 'talk') talk(); stage(v); if (v === 'home') rest(); else clearTimeout(tourT);
+}
+$('#v-v60').addEventListener('animationend', () => { fresh = false; });
+addEventListener('hashchange', () => { if (hold) { hold = false; return all(); } if (scan || playing) cancel(); if (tab() !== 'plan') joy = false; fresh = false; scrollTo(0, 0); all(); });
+const ro = new ResizeObserver(() => { const w = $('#plot').clientWidth; if (w && w !== ro.w) { ro.w = w; plot(); } }); ro.observe($('#plot'));
+if (G3 && S.main.bean) G3.roast(S.main.roast, S.main.bean.rgb, true);
+all(); connect(); ready = member();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#et,#ey,#cname,#rtx,#snum,#sname,#plink,#wa,#tc,#tr,#tx,#td,#to,#tt,#th,#tn,#tw,#tgn,#cx').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
